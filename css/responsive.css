@@ -1,20 +1,30 @@
-/* ---------- Mobile ---------- */
-      @media (max-width: 860px) {
-        .topbar { position: static; }
-        .topbar-in { flex-direction: column; align-items: flex-start; gap: 2px; padding-top: 10px; padding-bottom: 10px; min-height: 0; }
-        .nav { margin-left: 0; }
-        .nav a { padding: 7px 8px; min-height: 32px; }
-        .hero { padding: 44px 0 40px; }
-        .hero-grid { grid-template-columns: 1fr; gap: 28px; }
-        .photo-card { max-width: 300px; }
-        .hero-meta { grid-template-columns: 1fr 1fr; }
-        .nav a { padding: 10px 7px; font-size: 12px; }
-        .edu-row { grid-template-columns: 1fr; gap: 4px; padding: 20px 2px; }
-        .edu-where { padding-top: 0; }
-        .ach-grid { grid-template-columns: 1fr; }
-        .lang-grid, .skill-grid, .proj-grid { grid-template-columns: 1fr; }
-        .org-row { grid-template-columns: 38px 1fr; }
-        .org-when { grid-column: 2; text-align: left; }
-        .now-box { grid-template-columns: 1fr; }
-        section { padding-top: 48px; }
-      }
+/* ---------- Mobile & Tablet ---------- */
+@media (max-width: 860px) {
+  .topbar { position: static; }
+  .topbar-in { flex-wrap: wrap; align-items: center; gap: 6px 12px; padding-top: 10px; padding-bottom: 10px; min-height: 0; }
+  .brand { flex: 1 1 auto; }
+  .nav { order: 3; width: 100%; margin-left: 0; gap: 4px; }
+  .nav a { padding: 8px 10px; font-size: 12px; min-height: 44px; }
+  .theme-btn { order: 2; margin-left: 0; }
+
+  .hero { padding: 40px 0 36px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+  .photo-card { max-width: 280px; }
+  .hero-meta { grid-template-columns: 1fr 1fr; margin-top: 32px; }
+
+  .proj-body { padding: 20px 18px 22px; }
+  .proj-card { padding: 20px 18px; }
+  .proj-grid, .skill-grid, .lang-grid, .bg-columns { grid-template-columns: 1fr; }
+  .ach-grid { grid-template-columns: 1fr; }
+  .org-row { grid-template-columns: 32px 1fr; gap: 10px; }
+  .org-when { grid-column: 2; text-align: left; }
+  .now-box { grid-template-columns: 1fr; }
+  .now-links { flex-direction: row; flex-wrap: wrap; }
+  .now-links a { flex: 1 1 auto; }
+  section { padding-top: 48px; }
+}
+
+@media (max-width: 480px) {
+  .wrap { padding: 0 16px; }
+  .hero-meta { grid-template-columns: 1fr; }
+}

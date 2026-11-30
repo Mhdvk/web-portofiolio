@@ -1,104 +1,114 @@
 :root {
-        color-scheme: light;
-        --bg: #f3f5f2;
-        --bg-raise: #ffffff;
-        --bg-sink: #e9ede8;
-        --ink: #131a16;
-        --ink-2: #3d4a42;
-        --ink-3: #68766d;
-        --line: #d3dad2;
-        --line-strong: #aebbae;
-        --accent: #14663f;
-        --accent-ink: #0d4d2e;
-        --accent-soft: #dcefe2;
-        --amber: #9a6206;
-        --amber-soft: #f6e8cd;
-        --code-bg: #131a16;
-        --code-ink: #c9e7d2;
-        --code-dim: #7fae8f;
-        --meter-fill: #2f9e63;
-        --radius: 14px;
-        --font-sans: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
-        --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-      }
-      @media (prefers-color-scheme: dark) {
-        :root {
-          color-scheme: dark;
-          --bg: #0c100e;
-          --bg-raise: #141a16;
-          --bg-sink: #0a0d0b;
-          --ink: #e8efe9;
-          --ink-2: #b3c0b6;
-          --ink-3: #7e8d82;
-          --line: #263029;
-          --line-strong: #3a4740;
-          --accent: #5cc48d;
-          --accent-ink: #8fdcae;
-          --accent-soft: #173325;
-          --amber: #e0aa4e;
-          --amber-soft: #33270f;
-          --code-bg: #070908;
-          --code-ink: #c9e7d2;
-          --code-dim: #6f9c80;
-          --meter-fill: #5cc48d;
-        }
-      }
-      /* Pilihan tema manual dari tombol toggle — mengalahkan preferensi sistem */
-      :root[data-theme="light"] {
-        color-scheme: light;
-        --bg: #f3f5f2;
-        --bg-raise: #ffffff;
-        --bg-sink: #e9ede8;
-        --ink: #131a16;
-        --ink-2: #3d4a42;
-        --ink-3: #68766d;
-        --line: #d3dad2;
-        --line-strong: #aebbae;
-        --accent: #14663f;
-        --accent-ink: #0d4d2e;
-        --accent-soft: #dcefe2;
-        --amber: #9a6206;
-        --amber-soft: #f6e8cd;
-        --code-bg: #131a16;
-        --code-ink: #c9e7d2;
-        --code-dim: #7fae8f;
-        --meter-fill: #2f9e63;
-      }
-      :root[data-theme="dark"] {
-        color-scheme: dark;
-        --bg: #0c100e;
-        --bg-raise: #141a16;
-        --bg-sink: #0a0d0b;
-        --ink: #e8efe9;
-        --ink-2: #b3c0b6;
-        --ink-3: #7e8d82;
-        --line: #263029;
-        --line-strong: #3a4740;
-        --accent: #5cc48d;
-        --accent-ink: #8fdcae;
-        --accent-soft: #173325;
-        --amber: #e0aa4e;
-        --amber-soft: #33270f;
-        --code-bg: #070908;
-        --code-ink: #c9e7d2;
-        --code-dim: #6f9c80;
-        --meter-fill: #5cc48d;
-      }
+  color-scheme: light;
+  --bg: #f3f5f2;
+  --bg-raise: #ffffff;
+  --bg-sink: #e8ede7;
+  --ink: #131a16;
+  --ink-2: #39463e;
+  --ink-3: #536058;
+  --line: #d3dad2;
+  --line-strong: #a7b5a7;
+  --accent: #14663f;
+  --accent-ink: #0d4d2e;
+  --accent-soft: #dcefe2;
+  --amber: #8a5604;
+  --amber-soft: #f6e8cd;
+  --code-bg: #131a16;
+  --code-ink: #d4ecd9;
+  --code-dim: #9ec0aa;
+  --meter-fill: #2f9e63;
+  --shadow-lift: 0 16px 34px -20px rgba(19, 26, 22, 0.28);
+  --radius: 14px;
+  --radius-sm: 10px;
+  --font-sans: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
 
-      * { box-sizing: border-box; }
-      html { scroll-behavior: smooth; }
-      body {
-        margin: 0;
-        background: var(--bg);
-        color: var(--ink);
-        font-family: var(--font-sans);
-        font-size: 16px;
-        line-height: 1.6;
-        -webkit-font-smoothing: antialiased;
-      }
-      ::selection { background: var(--accent); color: #fff; }
-      a { color: inherit; }
-      img { max-width: 100%; display: block; }
-      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #0c100e;
+    --bg-raise: #141a16;
+    --bg-sink: #0a0d0b;
+    --ink: #e8efe9;
+    --ink-2: #bac7bd;
+    --ink-3: #95a59a;
+    --line: #263029;
+    --line-strong: #3d4c43;
+    --accent: #5cc48d;
+    --accent-ink: #8fdcae;
+    --accent-soft: #173325;
+    --amber: #e6b35a;
+    --amber-soft: #33270f;
+    --code-bg: #070908;
+    --code-ink: #d4ecd9;
+    --code-dim: #95b8a1;
+    --meter-fill: #5cc48d;
+    --shadow-lift: 0 20px 38px -18px rgba(0, 0, 0, 0.6);
+  }
+}
 
-      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+/* Pilihan tema manual dari tombol toggle */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f3f5f2;
+  --bg-raise: #ffffff;
+  --bg-sink: #e8ede7;
+  --ink: #131a16;
+  --ink-2: #39463e;
+  --ink-3: #536058;
+  --line: #d3dad2;
+  --line-strong: #a7b5a7;
+  --accent: #14663f;
+  --accent-ink: #0d4d2e;
+  --accent-soft: #dcefe2;
+  --amber: #8a5604;
+  --amber-soft: #f6e8cd;
+  --code-bg: #131a16;
+  --code-ink: #d4ecd9;
+  --code-dim: #9ec0aa;
+  --meter-fill: #2f9e63;
+  --shadow-lift: 0 16px 34px -20px rgba(19, 26, 22, 0.28);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0c100e;
+  --bg-raise: #141a16;
+  --bg-sink: #0a0d0b;
+  --ink: #e8efe9;
+  --ink-2: #bac7bd;
+  --ink-3: #95a59a;
+  --line: #263029;
+  --line-strong: #3d4c43;
+  --accent: #5cc48d;
+  --accent-ink: #8fdcae;
+  --accent-soft: #173325;
+  --amber: #e6b35a;
+  --amber-soft: #33270f;
+  --code-bg: #070908;
+  --code-ink: #d4ecd9;
+  --code-dim: #95b8a1;
+  --meter-fill: #5cc48d;
+  --shadow-lift: 0 20px 38px -18px rgba(0, 0, 0, 0.6);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+::selection { background: var(--accent); color: #fff; }
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+a[href], button, summary, select, [role="button"] { cursor: pointer; }
+button:disabled, select:disabled, [aria-disabled="true"] { cursor: not-allowed; opacity: 0.55; }
+
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }

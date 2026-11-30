@@ -1,21 +1,20 @@
 /* Footer / kontak */
-      footer { margin-top: 72px; border-top: 1px solid var(--line); background: var(--bg-sink); }
-      .foot-in { padding: 56px 0 40px; }
-      .foot-in h2 { font-size: clamp(1.9rem, 4.5vw, 2.8rem); margin-bottom: 10px; }
-      .foot-in p { color: var(--ink-2); max-width: 38em; margin: 0 0 26px; }
-      .foot-links { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 44px; }
-      .foot-bottom {
-        border-top: 1px solid var(--line); padding-top: 20px;
-        display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap;
-        font-family: var(--font-mono); font-size: 12px; color: var(--ink-3);
-      }
-      .copy-btn { cursor: pointer; }
-      .copy-btn.copied { background: var(--accent-soft); border-color: transparent; color: var(--accent-ink); }
+footer { margin-top: 72px; border-top: 1px solid var(--line); background: var(--bg-sink); }
+.foot-in { padding: 56px 0 40px; }
+.foot-in h2 { font-size: clamp(1.9rem, 4.5vw, 2.75rem); margin: 14px 0 10px; }
+.foot-in p { color: var(--ink-2); max-width: 38em; margin: 0 0 26px; }
+.foot-links { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 44px; }
+.foot-bottom {
+  border-top: 1px solid var(--line); padding-top: 20px;
+  display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  font-family: var(--font-mono); font-size: 12px; color: var(--ink-3);
+}
+.copy-btn.copied { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-ink); }
 
-      .reveal.in { animation: rise 0.55s ease both; }
-      @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-      @media (prefers-reduced-motion: reduce) {
-        html { scroll-behavior: auto; }
-        .reveal.in { animation: none; }
-        .brand .cursor { animation: none; }
-      }
+.reveal.in { animation: rise 0.5s ease both; }
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal.in { animation: none; }
+  .brand .cursor { animation: none; }
+}
