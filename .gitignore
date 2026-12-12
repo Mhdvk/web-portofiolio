@@ -1,2 +1,11 @@
 .DS_Store
 .vercel
+node_modules/
+.next/
+out/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+next-env.d.ts

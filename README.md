@@ -1,52 +1,31 @@
 # Portfolio Website — Muhammad Mahdavikia Abdillah
 
-Static portfolio website with separated HTML, CSS, assets, and object-oriented JavaScript modules.
+Multi-page, dark-mode-first portfolio built with **Next.js (App Router)** and **Tailwind CSS**, featuring English (`en`, default) and Indonesian (`id`) i18n routing.
 
-## Structure
+## Routes
 
-```text
-.
-├── index.html
-├── assets/
-│   ├── favicon.svg
-│   └── profile.png
-├── css/
-│   ├── base.css
-│   ├── layout.css
-│   ├── sections.css
-│   ├── footer.css
-│   ├── responsive.css
-│   └── interactions.css
-└── js/
-    ├── main.js
-    ├── data/
-    │   ├── projects.js
-    │   └── salesFlowStages.js
-    └── components/
-        ├── ActiveNav.js
-        ├── CopyEmail.js
-        ├── CurrentYear.js
-        ├── ProjectDialog.js
-        ├── ProjectFilter.js
-        ├── SalesFlowStepper.js
-        ├── ScrollReveal.js
-        └── ThemeToggle.js
-```
+- `/` — Redirects to `/en` (or saved language preference)
+- `/en`, `/id` — Home (hero, stats, core stack, featured projects, contact CTA)
+- `/en/about`, `/id/about` — Bio, skills by area, education, highlighted projects
+- `/en/experience`, `/id/experience` — Filterable experience timeline
+- `/en/projects`, `/id/projects` — Searchable & filterable projects (+ `/projects/[slug]` detail pages)
+- `/en/certificates`, `/id/certificates` — Filterable certificates & achievements with lightbox
+- `/en/contact`, `/id/contact` — Formspree contact form + direct channels
 
-## Run locally
-
-Use any static server, for example:
+## Commands
 
 ```bash
-python3 -m http.server 5173
+npm install
+npm run dev      # Start local dev server
+npm run check    # TypeScript diagnostics (tsc --noEmit)
+npm run build    # Production build
+npm run start    # Start production server
 ```
 
-Then open `http://localhost:5173`.
+## Environment
+
+Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_FORMSPREE_ID` for the contact form.
 
 ## Deploy to Vercel
 
-1. Push this folder to a GitHub repository.
-2. Import the repository in Vercel.
-3. Framework preset: **Other**.
-4. Build command: leave empty.
-5. Output directory: leave empty / root.
+Push to GitHub and import in Vercel — Next.js is auto-detected.

@@ -1,0 +1,56 @@
+import Link from 'next/link';
+import type { ProjectItem } from '@/data/projects';
+import type { Lang } from '@/i18n/ui';
+import { useTranslations } from '@/i18n/utils';
+
+export default function ProjectCard({ project, lang }: { project: ProjectItem; lang: Lang }) {
+  const t = useTranslations(lang);
+
+  return (
+    <article className="relative flex flex-col justify-between rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 transition-colors hover:border-[var(--accent)]/60">
+      <div>
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-[var(--muted)]">
+          <span>{project.categories.map((c) => c.toUpperCase()).join(' · ')} · {project.year}</span>
+          {project.featured && (
+            <span className="rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--accent)]">
+              {t('proj.featured')}
+            </span>
+          )}
+        </div>
+
+        <h3 className="mb-2 text-lg font-bold text-[var(--text)]">
+          <Link href={`/${lang}/projects/${project.slug}`} className="after:absolute after:inset-0 hover:text-[var(--accent)]">
+            {project.title}
+          </Link>
+        </h3>
+        <p className="mb-4 text-sm leading-relaxed text-[var(--muted)]">{project.summary[lang]}</p>
+      </div>
+
+      <div>
+        <div className="mb-4 flex flex-wrap gap-1.5">
+          {project.techStack.slice(0, 5).map((tech) => (
+            <span key={tech} className="rounded border border-[var(--border)] bg-[var(--surface-2)] px-2 py-0.5 font-mono text-[11px] text-[var(--muted)]">
+              {tech}
+            </span>
+          ))}
+        </div>
+
+        <div className="relative z-10 flex flex-wrap items-center gap-3 border-t border-[var(--border)] pt-3 text-xs font-medium">
+          <span className="text-[var(--accent)]">
+            {lang === 'en' ? 'Case study →' : 'Detail proyek →'}
+          </span>
+          {project.demoUrl && (
+            <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" className="text-[var(--muted)] hover:text-[var(--text)]">
+              Live ↗
+            </a>
+          )}
+          {project.repoUrl && (
+            <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" className="text-[var(--muted)] hover:text-[var(--text)]">
+              GitHub ↗
+            </a>
+          )}
+        </div>
+      </div>
+    </article>
+  );
+}
