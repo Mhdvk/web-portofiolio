@@ -1,4 +1,14 @@
 import type { Lang } from '../i18n/ui';
+import salesFlowBanner from '../assets/projects/SalesFlow Banner.png';
+import salesFlowWelcome from '../assets/projects/Welcome Screen (First App Install).png';
+import salesFlowHome from '../assets/projects/Home Page.png';
+import salesFlowHomeRep from '../assets/projects/Home Page Sales Rep.png';
+import salesFlowHomeManager from '../assets/projects/Home Page Sales Manager - Revenues.png';
+import salesFlowHomeFinance from '../assets/projects/Home Page FInance.png';
+import salesFlowHomeAdmin from '../assets/projects/Home Page Admin.png';
+import salesFlowAddPo from '../assets/projects/Add PO.png';
+import salesFlowCreateSo from '../assets/projects/Create SO.png';
+import salesFlowCreateInvoice from '../assets/projects/Create Invoice.png';
 
 export type ProjectCategory = 'ui-ux' | 'web' | 'mobile' | 'backend';
 
@@ -16,6 +26,7 @@ export interface ProjectItem {
   outcome: Record<Lang, string>;
   features: Record<Lang, string[]>;
   techStack: string[];
+  preview?: string;
   images: { src: string; alt: Record<Lang, string> }[];
   demoUrl?: string;
   repoUrl?: string;
@@ -110,7 +121,45 @@ export const projects: ProjectItem[] = [
       ],
     },
     techStack: ['Flutter', 'Melos', 'ASP.NET Core', 'PostgreSQL', 'Cloud Run', 'JWT', 'Cloudinary'],
-    images: [],
+    preview: salesFlowBanner.src,
+    images: [
+      {
+        src: salesFlowWelcome.src,
+        alt: { en: 'SalesFlow Welcome Screen', id: 'Layar Selamat Datang SalesFlow' },
+      },
+      {
+        src: salesFlowHome.src,
+        alt: { en: 'SalesFlow Home Page', id: 'Halaman Utama SalesFlow' },
+      },
+      {
+        src: salesFlowHomeRep.src,
+        alt: { en: 'SalesFlow Home — Sales Rep', id: 'Beranda SalesFlow — Sales Rep' },
+      },
+      {
+        src: salesFlowHomeManager.src,
+        alt: { en: 'SalesFlow Home — Sales Manager Revenues', id: 'Beranda SalesFlow — Sales Manager' },
+      },
+      {
+        src: salesFlowHomeFinance.src,
+        alt: { en: 'SalesFlow Home — Finance', id: 'Beranda SalesFlow — Finance' },
+      },
+      {
+        src: salesFlowHomeAdmin.src,
+        alt: { en: 'SalesFlow Home — Admin', id: 'Beranda SalesFlow — Admin' },
+      },
+      {
+        src: salesFlowAddPo.src,
+        alt: { en: 'SalesFlow — Add Purchase Order', id: 'SalesFlow — Tambah Purchase Order' },
+      },
+      {
+        src: salesFlowCreateSo.src,
+        alt: { en: 'SalesFlow — Create Sales Order', id: 'SalesFlow — Buat Sales Order' },
+      },
+      {
+        src: salesFlowCreateInvoice.src,
+        alt: { en: 'SalesFlow — Create Invoice', id: 'SalesFlow — Buat Invoice' },
+      },
+    ],
     demoUrl: 'https://app.salesflow.web.id',
     extraLinks: [
       { label: { en: 'Landing page', id: 'Landing page' }, href: 'https://salesflow.web.id' },

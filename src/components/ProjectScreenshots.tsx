@@ -25,15 +25,15 @@ export default function ProjectScreenshots({
 
   return (
     <>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {images.map((img) => (
           <button
             key={img.src}
             type="button"
             onClick={() => setActive({ src: img.src, alt: img.alt[lang] })}
-            className="overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)] text-left"
+            className="overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface-2)] text-left"
           >
-            <img src={img.src} alt={img.alt[lang]} loading="lazy" className="h-56 w-full object-cover" />
+            <img src={img.src} alt={img.alt[lang]} loading="lazy" className="h-72 w-full object-contain p-2" />
           </button>
         ))}
       </div>
