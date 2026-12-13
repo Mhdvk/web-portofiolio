@@ -1,14 +1,14 @@
 import type { Lang } from '../i18n/ui';
-import salesFlowBanner from '../assets/projects/SalesFlow Banner.png';
-import salesFlowWelcome from '../assets/projects/Welcome Screen (First App Install).png';
-import salesFlowHome from '../assets/projects/Home Page.png';
-import salesFlowHomeRep from '../assets/projects/Home Page Sales Rep.png';
-import salesFlowHomeManager from '../assets/projects/Home Page Sales Manager - Revenues.png';
-import salesFlowHomeFinance from '../assets/projects/Home Page FInance.png';
-import salesFlowHomeAdmin from '../assets/projects/Home Page Admin.png';
-import salesFlowAddPo from '../assets/projects/Add PO.png';
-import salesFlowCreateSo from '../assets/projects/Create SO.png';
-import salesFlowCreateInvoice from '../assets/projects/Create Invoice.png';
+import salesFlowBanner from '../assets/projects/salesflow/SalesFlow Banner.png';
+import salesFlowWelcome from '../assets/projects/salesflow/Welcome Screen (First App Install).png';
+import salesFlowHome from '../assets/projects/salesflow/Home Page.png';
+import salesFlowHomeRep from '../assets/projects/salesflow/Home Page Sales Rep.png';
+import salesFlowHomeManager from '../assets/projects/salesflow/Home Page Sales Manager - Revenues.png';
+import salesFlowHomeFinance from '../assets/projects/salesflow/Home Page FInance.png';
+import salesFlowHomeAdmin from '../assets/projects/salesflow/Home Page Admin.png';
+import salesFlowAddPo from '../assets/projects/salesflow/Add PO.png';
+import salesFlowCreateSo from '../assets/projects/salesflow/Create SO.png';
+import salesFlowCreateInvoice from '../assets/projects/salesflow/Create Invoice.png';
 
 export type ProjectCategory = 'ui-ux' | 'web' | 'mobile' | 'backend';
 
