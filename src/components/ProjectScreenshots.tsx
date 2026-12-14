@@ -13,7 +13,7 @@ export default function ProjectScreenshots({
   lang: Lang;
 }) {
   const t = useTranslations(lang);
-  const [active, setActive] = useState<{ src: string; alt: string } | null>(null);
+  const [activeIdx, setActiveIdx] = useState<number | null>(null);
 
   if (images.length === 0) {
     return (
@@ -23,21 +23,36 @@ export default function ProjectScreenshots({
     );
   }
 
+  const active = activeIdx !== null ? images[activeIdx] : null;
+  const hasMultiple = images.length > 1;
+
   return (
     <>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {images.map((img) => (
+      <div className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2">
+        {images.map((img, i) => (
           <button
             key={img.src}
             type="button"
-            onClick={() => setActive({ src: img.src, alt: img.alt[lang] })}
-            className="overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface-2)] text-left"
+            onClick={() => setActiveIdx(i)}
+            className="shrink-0 snap-start overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface-2)] transition-colors hover:border-[var(--accent)]/60"
           >
-            <img src={img.src} alt={img.alt[lang]} loading="lazy" className="h-72 w-full object-contain p-2" />
+            <img
+              src={img.src}
+              alt={img.alt[lang]}
+              loading="lazy"
+              className="h-80 w-auto object-contain sm:h-96"
+            />
           </button>
         ))}
       </div>
-      <Lightbox src={active?.src ?? null} alt={active?.alt ?? ''} lang={lang} onClose={() => setActive(null)} />
+      <Lightbox
+        src={active?.src ?? null}
+        alt={active ? active.alt[lang] : ''}
+        lang={lang}
+        onClose={() => setActiveIdx(null)}
+        onPrev={hasMultiple ? () => setActiveIdx((i) => (i! - 1 + images.length) % images.length) : undefined}
+        onNext={hasMultiple ? () => setActiveIdx((i) => (i! + 1) % images.length) : undefined}
+      />
     </>
   );
 }

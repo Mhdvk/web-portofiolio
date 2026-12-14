@@ -9,9 +9,11 @@ interface LightboxProps {
   alt: string;
   lang: Lang;
   onClose: () => void;
+  onPrev?: () => void;
+  onNext?: () => void;
 }
 
-export default function Lightbox({ src, alt, lang, onClose }: LightboxProps) {
+export default function Lightbox({ src, alt, lang, onClose, onPrev, onNext }: LightboxProps) {
   const t = useTranslations(lang);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [zoomed, setZoomed] = useState(false);
@@ -26,6 +28,16 @@ export default function Lightbox({ src, alt, lang, onClose }: LightboxProps) {
       dlg.close();
     }
   }, [src]);
+
+  useEffect(() => {
+    if (!src || (!onPrev && !onNext)) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'ArrowLeft') onPrev?.();
+      if (e.key === 'ArrowRight') onNext?.();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [src, onPrev, onNext]);
 
   return (
     <dialog
@@ -58,7 +70,17 @@ export default function Lightbox({ src, alt, lang, onClose }: LightboxProps) {
         </div>
       </div>
       {src && (
-        <div className="overflow-auto rounded-lg bg-black/20 p-2">
+        <div className="relative overflow-auto rounded-lg bg-black/20 p-2">
+          {onPrev && (
+            <button
+              type="button"
+              onClick={onPrev}
+              aria-label={lang === 'en' ? 'Previous image' : 'Gambar sebelumnya'}
+              className="absolute left-3 top-1/2 z-10 -translate-y-1/2 rounded-full border border-[var(--border)] bg-[var(--surface)]/90 px-2.5 py-1.5 font-mono text-sm text-[var(--text)] hover:border-[var(--accent)]"
+            >
+              ←
+            </button>
+          )}
           <img
             src={src}
             alt={alt}
@@ -66,6 +88,16 @@ export default function Lightbox({ src, alt, lang, onClose }: LightboxProps) {
               zoomed ? 'scale-150 cursor-zoom-out' : ''
             }`}
           />
+          {onNext && (
+            <button
+              type="button"
+              onClick={onNext}
+              aria-label={lang === 'en' ? 'Next image' : 'Gambar berikutnya'}
+              className="absolute right-3 top-1/2 z-10 -translate-y-1/2 rounded-full border border-[var(--border)] bg-[var(--surface)]/90 px-2.5 py-1.5 font-mono text-sm text-[var(--text)] hover:border-[var(--accent)]"
+            >
+              →
+            </button>
+          )}
         </div>
       )}
     </dialog>
