@@ -19,12 +19,8 @@ export default function ProjectCard({
   const caseStudyHref = `/${lang}/projects/${project.slug}`;
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)] transition-colors hover:border-[var(--accent-soft-border)]">
-      <Link
-        href={caseStudyHref}
-        aria-label={project.title}
-        className="block aspect-[2/1] w-full overflow-hidden border-b border-[var(--border)] bg-[var(--surface-2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-soft-border)]"
-      >
+    <article className="group relative flex cursor-pointer flex-col overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)] transition-colors hover:border-zinc-700 focus-within:ring-1 focus-within:ring-zinc-500">
+      <div className="aspect-[2/1] w-full overflow-hidden border-b border-[var(--border)] bg-[var(--surface-2)]">
         {previewSrc ? (
           <img
             src={previewSrc}
@@ -48,7 +44,7 @@ export default function ProjectCard({
             </span>
           </div>
         )}
-      </Link>
+      </div>
 
       <div className="flex flex-1 flex-col justify-between p-5">
         <div>
@@ -64,7 +60,7 @@ export default function ProjectCard({
           <h3 className="mb-2 text-lg font-bold text-[var(--text)]">
             <Link
               href={caseStudyHref}
-              className="transition-colors hover:text-[var(--accent)] focus-visible:underline focus-visible:outline-none"
+              className="after:absolute after:inset-0 after:z-0 after:content-[''] focus-visible:outline-none"
             >
               {project.title}
             </Link>
@@ -83,7 +79,7 @@ export default function ProjectCard({
                     type="button"
                     onClick={() => onTagClick(tech)}
                     aria-pressed={isSelected}
-                    className={`rounded border px-2 py-0.5 font-mono text-[11px] transition-colors ${
+                    className={`relative z-10 rounded border px-2 py-0.5 font-mono text-[11px] transition-colors ${
                       isSelected
                         ? 'border-[var(--accent-soft-border)] bg-[var(--accent-soft)] text-[var(--accent-soft-fg)]'
                         : 'border-[var(--border)] bg-[var(--surface-2)] text-[var(--muted)] hover:border-[var(--accent-soft-border)] hover:text-[var(--text)]'
@@ -102,22 +98,19 @@ export default function ProjectCard({
           </div>
 
           <div className="flex flex-wrap items-center gap-3 border-t border-[var(--border)] pt-3 text-xs font-medium">
-            <Link
-              href={caseStudyHref}
-              className="group/link inline-flex cursor-pointer items-center gap-1 text-[var(--muted)] transition-colors hover:text-[var(--text)] focus-visible:text-[var(--text)] focus-visible:outline-none dark:hover:text-[#FAFAFA] dark:focus-visible:text-[#FAFAFA]"
-            >
+            <span className="pointer-events-none inline-flex items-center gap-1 text-[var(--muted)] transition-colors group-hover:text-[var(--text)] dark:group-hover:text-[#FAFAFA]">
               <span>{lang === 'en' ? 'Case study' : 'Detail proyek'}</span>
-              <span aria-hidden="true" className="inline-block transition-transform duration-200 group-hover/link:translate-x-0.5">
+              <span aria-hidden="true" className="inline-block transition-transform duration-200 group-hover:translate-x-0.5">
                 →
               </span>
-            </Link>
+            </span>
             {project.demoUrl && (
-              <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" className="text-[var(--muted)] hover:text-[var(--text)]">
+              <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" className="relative z-10 text-[var(--muted)] hover:text-[var(--text)]">
                 Live ↗
               </a>
             )}
             {project.repoUrl && (
-              <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" className="text-[var(--muted)] hover:text-[var(--text)]">
+              <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" className="relative z-10 text-[var(--muted)] hover:text-[var(--text)]">
                 GitHub ↗
               </a>
             )}
