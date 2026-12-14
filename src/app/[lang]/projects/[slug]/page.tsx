@@ -1,8 +1,6 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import salesflowPensfestImg from '@/assets/salesflow-pensfest.jpg';
 import ProjectScreenshots from '@/components/ProjectScreenshots';
 import SalesFlowStepper from '@/components/SalesFlowStepper';
 import SubpageHeader from '@/components/SubpageHeader';
@@ -128,32 +126,9 @@ export default async function ProjectDetailPage({
       </div>
 
       {project.id === 'salesflow' && (
-        <>
-          <figure className="mb-7">
-            <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-zinc-800/80 bg-zinc-950">
-              <Image
-                src={salesflowPensfestImg}
-                alt={
-                  lang === 'en'
-                    ? 'Presenting SalesFlow (Quotation & Customer Management) at PENS Fest'
-                    : 'Mempresentasikan SalesFlow (Quotation & Customer Management) di PENS Fest'
-                }
-                fill
-                sizes="(max-width: 768px) 100vw, 720px"
-                className="object-cover"
-              />
-            </div>
-            <figcaption className="mt-2 font-mono text-xs text-zinc-500">
-              {lang === 'en'
-                ? 'Presenting SalesFlow (Quotation & Customer Management) at PENS Fest'
-                : 'Mempresentasikan SalesFlow (Quotation & Customer Management) di PENS Fest'}
-            </figcaption>
-          </figure>
-
-          <section className="mb-7">
-            <SalesFlowStepper lang={lang} />
-          </section>
-        </>
+        <section className="mb-7">
+          <SalesFlowStepper lang={lang} />
+        </section>
       )}
 
       <section className="mb-7 border-t border-[var(--border)] pt-5">
