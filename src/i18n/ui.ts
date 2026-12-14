@@ -18,8 +18,8 @@ export const ui = {
     'nav.menu': 'Toggle navigation menu',
 
     'home.status': 'Open for internships & web/mobile projects · Surabaya, Indonesia',
-    'home.role': 'Backend, Web & Flutter Developer',
-    'home.tagline': 'Building APIs, offline-first POS apps, dashboards, and data-driven web systems — from database schema and endpoint contracts to production apps.',
+    'home.role': 'Backend, Web & Mobile Developer · QA & Software Tester',
+    'home.tagline': 'Building and testing APIs, offline-first Flutter mobile apps, and data-driven web systems — validating database schemas, endpoint contracts, and real-world edge cases before production release.',
     'home.cta.projects': 'View Projects',
     'home.cta.cv': 'Download CV',
     'home.cta.contact': 'Contact Me',
@@ -114,8 +114,8 @@ export const ui = {
     'nav.menu': 'Buka menu navigasi',
 
     'home.status': 'Terbuka untuk magang & proyek web/mobile · Surabaya, Indonesia',
-    'home.role': 'Backend, Web & Flutter Developer',
-    'home.tagline': 'Membangun API, aplikasi kasir offline, dashboard, dan sistem web berbasis data — dari skema database dan kontrak endpoint sampai aplikasi yang berjalan di tangan pengguna.',
+    'home.role': 'Backend, Web & Mobile Developer · QA & Software Tester',
+    'home.tagline': 'Membangun dan menguji API, aplikasi mobile Flutter offline-first, serta sistem web berbasis data — memvalidasi skema database, kontrak endpoint, dan skenario edge-case sebelum rilis produksi.',
     'home.cta.projects': 'Lihat Proyek',
     'home.cta.cv': 'Unduh CV',
     'home.cta.contact': 'Hubungi Saya',

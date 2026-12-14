@@ -28,12 +28,12 @@ export const profile = {
   ],
   bio: {
     en: [
-      'I am an Informatics Engineering undergraduate (Diploma IV) at Politeknik Elektronika Negeri Surabaya (PENS), focusing on backend APIs, full-stack web apps, and offline-first Flutter mobile applications.',
-      'I enjoy designing clean database schemas, clear API contracts, and reliable user workflows — from B2B sales pipelines running on Cloud Run to offline-first Point of Sale apps with thermal printer integration.',
+      'I am an Informatics Engineering undergraduate (Diploma IV) at Politeknik Elektronika Negeri Surabaya (PENS), focusing on backend APIs, full-stack web apps, mobile development (Flutter/Android), and software testing / QA.',
+      'I design clean database schemas, verify API contracts, and run functional, regression, and offline-sync edge-case testing with structured test cases — from B2B sales pipelines on Cloud Run to offline-first POS apps with thermal printer integration.',
     ],
     id: [
-      'Saya mahasiswa D4 Teknik Informatika di Politeknik Elektronika Negeri Surabaya (PENS) dengan fokus pada backend API, aplikasi web full-stack, dan aplikasi mobile Flutter offline-first.',
-      'Saya terbiasa merancang skema database yang rapi, kontrak API yang jelas, dan alur pengguna yang andal — mulai dari sistem penjualan B2B di Cloud Run hingga aplikasi kasir offline dengan integrasi printer thermal.',
+      'Saya mahasiswa D4 Teknik Informatika di Politeknik Elektronika Negeri Surabaya (PENS) dengan fokus pada backend API, aplikasi web full-stack, pengembangan mobile (Flutter/Android), serta software testing / QA.',
+      'Saya terbiasa merancang skema database yang rapi, memverifikasi kontrak API, serta menjalankan pengujian fungsional, regresi, dan skenario edge-case sinkronisasi offline dengan test case terstruktur — mulai dari sistem penjualan B2B di Cloud Run hingga aplikasi kasir offline dengan integrasi printer thermal.',
     ],
   },
   education: [
@@ -66,6 +66,10 @@ export const profile = {
     {
       area: { en: 'Backend', id: 'Backend' },
       items: ['ASP.NET Core', 'C#', 'Entity Framework Core', 'PostgreSQL', 'SQLite', 'MySQL', 'JWT & Sessions'],
+    },
+    {
+      area: { en: 'Testing & QA', id: 'Testing & QA' },
+      items: ['Functional & Regression Testing', 'API & Endpoint Testing', 'Test Cases & Bug Triage', 'Offline & Edge-Case QA', 'OpenAPI / Swagger'],
     },
     {
       area: { en: 'UI/UX & Process', id: 'UI/UX & Proses' },

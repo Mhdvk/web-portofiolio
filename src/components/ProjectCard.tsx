@@ -16,10 +16,15 @@ export default function ProjectCard({
 }) {
   const t = useTranslations(lang);
   const previewSrc = project.preview ?? project.images[0]?.src;
+  const caseStudyHref = `/${lang}/projects/${project.slug}`;
 
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)] transition-colors hover:border-[var(--accent)]/60">
-      <div className="aspect-[2/1] w-full overflow-hidden border-b border-[var(--border)] bg-[var(--surface-2)]">
+    <article className="group flex flex-col overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)] transition-colors hover:border-[var(--accent-soft-border)]">
+      <Link
+        href={caseStudyHref}
+        aria-label={project.title}
+        className="block aspect-[2/1] w-full overflow-hidden border-b border-[var(--border)] bg-[var(--surface-2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-soft-border)]"
+      >
         {previewSrc ? (
           <img
             src={previewSrc}
@@ -43,7 +48,7 @@ export default function ProjectCard({
             </span>
           </div>
         )}
-      </div>
+      </Link>
 
       <div className="flex flex-1 flex-col justify-between p-5">
         <div>
@@ -57,7 +62,10 @@ export default function ProjectCard({
           </div>
 
           <h3 className="mb-2 text-lg font-bold text-[var(--text)]">
-            <Link href={`/${lang}/projects/${project.slug}`} className="after:absolute after:inset-0 hover:text-[var(--accent)]">
+            <Link
+              href={caseStudyHref}
+              className="transition-colors hover:text-[var(--accent)] focus-visible:underline focus-visible:outline-none"
+            >
               {project.title}
             </Link>
           </h3>
@@ -65,7 +73,7 @@ export default function ProjectCard({
         </div>
 
         <div>
-          <div className="relative z-10 mb-4 flex flex-wrap gap-1.5">
+          <div className="mb-4 flex flex-wrap gap-1.5">
             {project.techStack.slice(0, 5).map((tech) => {
               const isSelected = activeTag?.toLowerCase() === tech.toLowerCase();
               if (onTagClick) {
@@ -93,10 +101,16 @@ export default function ProjectCard({
             })}
           </div>
 
-          <div className="relative z-10 flex flex-wrap items-center gap-3 border-t border-[var(--border)] pt-3 text-xs font-medium">
-            <span className="text-[var(--accent)]">
-              {lang === 'en' ? 'Case study →' : 'Detail proyek →'}
-            </span>
+          <div className="flex flex-wrap items-center gap-3 border-t border-[var(--border)] pt-3 text-xs font-medium">
+            <Link
+              href={caseStudyHref}
+              className="group/link inline-flex cursor-pointer items-center gap-1 text-[var(--muted)] transition-colors hover:text-[var(--text)] focus-visible:text-[var(--text)] focus-visible:outline-none dark:hover:text-[#FAFAFA] dark:focus-visible:text-[#FAFAFA]"
+            >
+              <span>{lang === 'en' ? 'Case study' : 'Detail proyek'}</span>
+              <span aria-hidden="true" className="inline-block transition-transform duration-200 group-hover/link:translate-x-0.5">
+                →
+              </span>
+            </Link>
             {project.demoUrl && (
               <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" className="text-[var(--muted)] hover:text-[var(--text)]">
                 Live ↗
