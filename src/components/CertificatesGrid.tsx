@@ -57,7 +57,7 @@ export default function CertificatesGrid({
           {t('cert.empty')}
         </p>
       ) : (
-        <div className="divide-y divide-[var(--border)] border-t border-b border-[var(--border)]">
+        <div className="group/list divide-y divide-[var(--border)] border-t border-b border-[var(--border)]">
           {visible.map((cert) => {
             const hasProof = Boolean(cert.image || cert.credentialUrl);
             const rowContent = (
@@ -80,8 +80,9 @@ export default function CertificatesGrid({
                       <span className="font-mono font-medium text-[var(--text)]">{cert.result[lang]}</span>
                     )}
                     {hasProof && (
-                      <span className="font-mono text-xs text-[var(--muted)]">
-                        {lang === 'en' ? 'View ↗' : 'Lihat ↗'}
+                      <span className="inline-flex items-center gap-0.5 font-mono text-xs text-[var(--muted)]">
+                        <span>{lang === 'en' ? 'View' : 'Lihat'}</span>
+                        <span aria-hidden="true" className="inline-block transition-transform duration-200 group-hover/row:translate-x-0.5 group-hover/row:-translate-y-0.5">↗</span>
                       </span>
                     )}
                   </div>
@@ -94,14 +95,14 @@ export default function CertificatesGrid({
                 key={cert.id}
                 type="button"
                 onClick={() => setPreview(cert)}
-                className="flex w-full cursor-pointer flex-col gap-2 py-4 text-left transition-colors hover:bg-[var(--surface-2)] sm:grid sm:grid-cols-[72px_1fr_auto] sm:items-baseline sm:gap-6 sm:px-2"
+                className="group/row flex w-full cursor-pointer flex-col gap-2 py-4 text-left transition-[colors,opacity] duration-200 hover:bg-[var(--surface-2)] sm:grid sm:grid-cols-[72px_1fr_auto] sm:items-baseline sm:gap-6 sm:px-2 md:group-hover/list:opacity-50 md:hover:!opacity-100"
               >
                 {rowContent}
               </button>
             ) : (
               <article
                 key={cert.id}
-                className="flex flex-col gap-2 py-4 sm:grid sm:grid-cols-[72px_1fr_auto] sm:items-baseline sm:gap-6 sm:px-2"
+                className="flex flex-col gap-2 py-4 transition-opacity duration-200 sm:grid sm:grid-cols-[72px_1fr_auto] sm:items-baseline sm:gap-6 sm:px-2 md:group-hover/list:opacity-50 md:hover:!opacity-100"
               >
                 {rowContent}
               </article>

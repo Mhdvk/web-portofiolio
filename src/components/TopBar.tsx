@@ -1,10 +1,40 @@
+'use client';
+
 import Link from 'next/link';
+import { useEffect, useState } from 'react';
 import { profile } from '@/data/profile';
 import type { Lang } from '@/i18n/ui';
 import { useTranslations } from '@/i18n/utils';
 
+const SECTIONS = ['projects', 'experience', 'certificates'] as const;
+
 export default function TopBar({ lang }: { lang: Lang }) {
   const t = useTranslations(lang);
+  const [active, setActive] = useState<string>('');
+
+  useEffect(() => {
+    const targets = SECTIONS.map((id) => document.getElementById(id)).filter(
+      (el): el is HTMLElement => el !== null
+    );
+    if (targets.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.find((e) => e.isIntersecting);
+        if (visible) setActive(visible.target.id);
+      },
+      { rootMargin: '-25% 0px -60% 0px' }
+    );
+
+    targets.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  const navItems = [
+    { id: 'projects', label: t('nav.projects') },
+    { id: 'experience', label: t('nav.experience') },
+    { id: 'certificates', label: t('nav.certificates') },
+  ];
 
   return (
     <header className="sticky top-0 z-40 border-b border-zinc-900 bg-[#09090B]/85 backdrop-blur-md">
@@ -17,15 +47,17 @@ export default function TopBar({ lang }: { lang: Lang }) {
         </a>
 
         <nav className="flex flex-wrap items-center justify-end gap-x-4 gap-y-1 text-xs text-zinc-400 sm:gap-x-5">
-          <a href="#projects" className="transition-colors hover:text-[#FAFAFA]">
-            {t('nav.projects')}
-          </a>
-          <a href="#experience" className="transition-colors hover:text-[#FAFAFA]">
-            {t('nav.experience')}
-          </a>
-          <a href="#certificates" className="transition-colors hover:text-[#FAFAFA]">
-            {t('nav.certificates')}
-          </a>
+          {navItems.map((item) => (
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              className={`underline-offset-4 transition-colors ${
+                active === item.id ? 'text-[#FAFAFA] underline' : 'hover:text-[#FAFAFA]'
+              }`}
+            >
+              {item.label}
+            </a>
+          ))}
           <a
             href={profile.cvPath}
             download

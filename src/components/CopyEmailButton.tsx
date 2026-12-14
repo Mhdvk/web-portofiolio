@@ -27,7 +27,7 @@ export default function CopyEmailButton({
     <button
       type="button"
       onClick={handleCopy}
-      className="cursor-pointer font-mono text-xs text-zinc-400 transition-colors hover:text-[#FAFAFA]"
+      className="min-w-[82px] cursor-pointer text-left font-mono text-xs text-zinc-400 transition-colors hover:text-[#FAFAFA]"
     >
       {copied ? copiedLabel : label}
     </button>

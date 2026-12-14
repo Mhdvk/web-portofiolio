@@ -7,7 +7,7 @@ export default function ProjectCard({ project, lang }: { project: ProjectItem; l
   const caseStudyHref = `/${lang}/projects/${project.slug}`;
 
   return (
-    <article className="group relative flex cursor-pointer flex-col overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)] transition-colors hover:border-zinc-700 focus-within:ring-1 focus-within:ring-zinc-500">
+    <article className="group relative flex cursor-pointer flex-col overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)] transition-[colors,opacity] duration-200 hover:border-zinc-700 focus-within:ring-1 focus-within:ring-zinc-500 md:group-hover/list:opacity-50 md:hover:!opacity-100">
       <div className="aspect-[2/1] w-full overflow-hidden border-b border-[var(--border)] bg-[var(--surface-2)]">
         {previewSrc ? (
           <img
@@ -68,13 +68,15 @@ export default function ProjectCard({ project, lang }: { project: ProjectItem; l
               </span>
             </span>
             {project.demoUrl && (
-              <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" className="relative z-10 text-[var(--muted)] hover:text-[var(--text)]">
-                Live ↗
+              <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" className="group/ext relative z-10 inline-flex items-center gap-0.5 text-[var(--muted)] hover:text-[var(--text)]">
+                <span>Live</span>
+                <span aria-hidden="true" className="inline-block transition-transform duration-200 group-hover/ext:translate-x-0.5 group-hover/ext:-translate-y-0.5">↗</span>
               </a>
             )}
             {project.repoUrl && (
-              <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" className="relative z-10 text-[var(--muted)] hover:text-[var(--text)]">
-                GitHub ↗
+              <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" className="group/ext relative z-10 inline-flex items-center gap-0.5 text-[var(--muted)] hover:text-[var(--text)]">
+                <span>GitHub</span>
+                <span aria-hidden="true" className="inline-block transition-transform duration-200 group-hover/ext:translate-x-0.5 group-hover/ext:-translate-y-0.5">↗</span>
               </a>
             )}
           </div>
