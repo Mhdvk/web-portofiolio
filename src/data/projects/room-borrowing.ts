@@ -19,8 +19,8 @@ export const roomBorrowing: ProjectItem = {
     id: 'Pengajuan peminjaman ruangan secara manual menyulitkan pelacakan jadwal dan status persetujuan.',
   },
   solution: {
-    en: 'Built a full-stack CRUD system with React TypeScript and ASP.NET Core + EF Core (SQLite) supporting Pending -> Approved / Rejected transitions.',
-    id: 'Membangun sistem full-stack React TypeScript dan ASP.NET Core + EF Core (SQLite) dengan alur persetujuan Pending -> Approved / Rejected.',
+    en: 'Built a full-stack CRUD system with React TypeScript and ASP.NET Core + EF Core (SQLite) supporting Pending → Approved / Rejected transitions.',
+    id: 'Membangun sistem full-stack React TypeScript dan ASP.NET Core + EF Core (SQLite) dengan alur persetujuan Pending → Approved / Rejected.',
   },
   role: {
     en: 'Full-Stack Developer: implemented both the React frontend and ASP.NET Core Web API.',
@@ -34,12 +34,12 @@ export const roomBorrowing: ProjectItem = {
     en: [
       'Room directory and booking request form',
       'Booking history with search, filter, and sorting',
-      'Detail & edit pages with Pending -> Approved / Rejected workflow',
+      'Detail & edit pages with Pending → Approved / Rejected workflow',
     ],
     id: [
       'Daftar ruangan dan formulir peminjaman',
       'Riwayat peminjaman dengan pencarian, filter, dan pengurutan',
-      'Halaman detail & edit peminjaman dengan alur Pending -> Approved / Rejected',
+      'Halaman detail & edit peminjaman dengan alur Pending → Approved / Rejected',
     ],
   },
   techStack: ['React', 'TypeScript', 'ASP.NET Core', 'EF Core', 'SQLite'],

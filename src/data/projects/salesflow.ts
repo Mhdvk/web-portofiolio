@@ -68,8 +68,8 @@ export const salesflow: ProjectItem = {
     id: 'Tim penjualan B2B sering melacak penawaran, PO, faktur, dan pembayaran di spreadsheet terpisah sehingga status dokumen tidak sinkron.',
   },
   solution: {
-    en: 'Designed a unified 5-stage document pipeline (Quotation -> Purchase Order -> Sales Order -> Invoice -> Payment) backed by a strongly typed ASP.NET Core API and PostgreSQL.',
-    id: 'Merancang alur 5 dokumen terpadu (Quotation -> Purchase Order -> Sales Order -> Invoice -> Payment) dengan API ASP.NET Core dan PostgreSQL.',
+    en: 'Designed a unified 5-stage document pipeline (Quotation → Purchase Order → Sales Order → Invoice → Payment) backed by a strongly typed ASP.NET Core API and PostgreSQL.',
+    id: 'Merancang alur 5 dokumen terpadu (Quotation → Purchase Order → Sales Order → Invoice → Payment) dengan API ASP.NET Core dan PostgreSQL.',
   },
   role: {
     en: 'Product Owner, Mobile Developer & Software Tester: defined the B2B sales workflow, built Flutter mobile features, aligned ASP.NET Core API contracts, and ran functional, regression, and API testing before Google Play and web releases.',
@@ -81,7 +81,7 @@ export const salesflow: ProjectItem = {
   },
   features: {
     en: [
-      'Full document flow: Quotation -> Purchase Order -> Sales Order -> Invoice -> Payment',
+      'Full document flow: Quotation → Purchase Order → Sales Order → Invoice → Payment',
       'Customer management, product catalog, and stock tracking',
       'Per-document tax and discount calculations',
       'Payment tracking and status badges across documents',
@@ -89,7 +89,7 @@ export const salesflow: ProjectItem = {
       'JWT authentication + server sessions and Cloudinary file uploads',
     ],
     id: [
-      'Alur dokumen lengkap: quotation -> purchase order -> sales order -> invoice -> payment',
+      'Alur dokumen lengkap: quotation → purchase order → sales order → invoice → payment',
       'Manajemen pelanggan serta katalog produk & stok',
       'Penanganan pajak dan diskon di setiap dokumen',
       'Pelacakan pembayaran dan badge status di setiap dokumen',

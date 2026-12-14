@@ -70,7 +70,7 @@ export const ui = {
     'proj.detail.screenshots': 'Screenshots',
     'proj.detail.noScreenshots': 'Screenshots coming soon — drop images into src/assets/projects/ to display them here.',
     'proj.detail.links': 'Links',
-    'proj.flow.label': 'Sales workflow: click each stage',
+    'proj.flow.label': 'Sales workflow',
 
     'cert.title': 'Certificates & Achievements',
     'cert.sub': 'Competitions, programs, language tests, and certifications sorted by date.',
@@ -166,7 +166,7 @@ export const ui = {
     'proj.detail.screenshots': 'Tangkapan Layar',
     'proj.detail.noScreenshots': 'Tangkapan layar akan ditambahkan — letakkan gambar di src/assets/projects/ untuk menampilkannya.',
     'proj.detail.links': 'Tautan',
-    'proj.flow.label': 'Alur penjualan: klik tiap tahap',
+    'proj.flow.label': 'Alur penjualan',
 
     'cert.title': 'Sertifikat & Pencapaian',
     'cert.sub': 'Kompetisi, program, tes bahasa, dan sertifikasi diurutkan berdasarkan tanggal.',

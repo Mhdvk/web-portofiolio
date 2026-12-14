@@ -37,91 +37,81 @@ export default async function ProjectDetailPage({
   if (!project) notFound();
 
   const t = useTranslations(lang);
+  const roleParts = project.role[lang].split(':');
+  const roleTitle = roleParts[0].trim();
+  const roleNarrative = (roleParts.length > 1 ? roleParts.slice(1).join(':') : project.role[lang])
+    .trim()
+    .replace(/^./, (c) => c.toUpperCase());
 
   return (
     <>
-      <Link href={`/${lang}/projects`} className="mb-6 inline-block font-mono text-xs text-[var(--accent)] hover:underline">
+      <Link href={`/${lang}/projects`} className="mb-4 inline-block font-mono text-xs text-[var(--muted)] hover:text-[var(--text)]">
         ← {t('proj.back')}
       </Link>
 
-      <header className="mb-8 pb-6">
-        <div className="mb-2 font-mono text-xs text-[var(--muted)]">
-          {project.categories.map((c) => c.toUpperCase()).join(' · ')} · {project.year}
-        </div>
-        <h1 className="mb-3 text-3xl font-extrabold text-[var(--text)] sm:text-4xl">{project.title}</h1>
+      <header className="mb-5">
+        <h1 className="mb-2 text-3xl font-extrabold text-[var(--text)] sm:text-4xl">{project.title}</h1>
         <p className="max-w-3xl text-base leading-relaxed text-[var(--muted)]">{project.description[lang]}</p>
       </header>
 
-      <section className="mb-10 grid divide-y divide-[var(--border)] border-y border-[var(--border)] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
-        <div className="py-3 sm:pr-4 lg:py-4">
+      <section className="mb-6 grid divide-y divide-[var(--border)] border-y border-[var(--border)] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+        <div className="py-2.5 sm:pr-4 lg:py-3">
           <div className="font-mono text-[11px] uppercase tracking-wider text-[var(--muted)]">
             {t('proj.detail.role')}
           </div>
-          <div className="mt-1 text-sm font-medium text-[var(--text)]">
-            {project.role[lang].split(':')[0]}
+          <div className="mt-0.5 text-sm font-medium text-[var(--text)]">
+            {roleTitle}
           </div>
         </div>
-        <div className="py-3 sm:px-0 lg:px-4 lg:py-4">
+        <div className="py-2.5 sm:px-0 lg:px-4 lg:py-3">
           <div className="font-mono text-[11px] uppercase tracking-wider text-[var(--muted)]">
             {lang === 'en' ? 'Timeline' : 'Tahun'}
           </div>
-          <div className="mt-1 font-mono text-sm font-medium text-[var(--text)]">{project.year}</div>
+          <div className="mt-0.5 font-mono text-sm font-medium text-[var(--text)]">{project.year}</div>
         </div>
-        <div className="py-3 sm:pr-4 lg:px-4 lg:py-4">
+        <div className="py-2.5 sm:pr-4 lg:px-4 lg:py-3">
           <div className="font-mono text-[11px] uppercase tracking-wider text-[var(--muted)]">
             Platform
           </div>
-          <div className="mt-1 font-mono text-sm font-medium text-[var(--text)]">
+          <div className="mt-0.5 font-mono text-sm font-medium text-[var(--text)]">
             {project.categories.map((c) => c.toUpperCase()).join(' · ')}
           </div>
         </div>
-        <div className="py-3 lg:pl-4 lg:py-4">
+        <div className="py-2.5 lg:py-3 lg:pl-4">
           <div className="font-mono text-[11px] uppercase tracking-wider text-[var(--muted)]">
             {t('proj.detail.stack')}
           </div>
-          <div className="mt-1 font-mono text-xs leading-relaxed text-[var(--muted)]">
+          <div className="mt-0.5 font-mono text-xs leading-relaxed text-[var(--muted)]">
             {project.techStack.join(' · ')}
           </div>
         </div>
       </section>
 
-      <div className="mb-10 grid gap-8 md:grid-cols-2">
+      <div className="mb-7 grid gap-8 md:grid-cols-2">
         <section>
           <h2 className="mb-2 font-mono text-xs font-semibold uppercase tracking-wider text-[var(--text)]">
-            {t('proj.detail.problem')}
+            {lang === 'en' ? 'Context & Approach' : 'Konteks & Solusi'}
           </h2>
-          <p className="text-sm leading-relaxed text-[var(--muted)]">{project.problem[lang]}</p>
+          <p className="text-sm leading-relaxed text-[var(--text)]">{project.problem[lang]}</p>
+          <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">{project.solution[lang]}</p>
         </section>
 
         <section>
           <h2 className="mb-2 font-mono text-xs font-semibold uppercase tracking-wider text-[var(--text)]">
-            {t('proj.detail.solution')}
+            {lang === 'en' ? 'Contributions & Outcome' : 'Kontribusi & Hasil'}
           </h2>
-          <p className="text-sm leading-relaxed text-[var(--muted)]">{project.solution[lang]}</p>
-        </section>
-
-        <section>
-          <h2 className="mb-2 font-mono text-xs font-semibold uppercase tracking-wider text-[var(--text)]">
-            {t('proj.detail.role')}
-          </h2>
-          <p className="text-sm leading-relaxed text-[var(--muted)]">{project.role[lang]}</p>
-        </section>
-
-        <section>
-          <h2 className="mb-2 font-mono text-xs font-semibold uppercase tracking-wider text-[var(--text)]">
-            {t('proj.detail.outcome')}
-          </h2>
-          <p className="text-sm leading-relaxed text-[var(--muted)]">{project.outcome[lang]}</p>
+          <p className="text-sm leading-relaxed text-[var(--muted)]">{roleNarrative}</p>
+          <p className="mt-2 text-sm leading-relaxed text-[var(--text)]">{project.outcome[lang]}</p>
         </section>
       </div>
 
       {project.id === 'salesflow' && (
-        <section className="mb-10">
+        <section className="mb-7">
           <SalesFlowStepper lang={lang} />
         </section>
       )}
 
-      <section className="mb-10 border-t border-[var(--border)] pt-6">
+      <section className="mb-7 border-t border-[var(--border)] pt-5">
         <h2 className="mb-3 text-base font-bold text-[var(--text)]">
           {lang === 'en' ? 'Key Features' : 'Fitur Utama'}
         </h2>
@@ -132,7 +122,7 @@ export default async function ProjectDetailPage({
         </ul>
       </section>
 
-      <section className="mb-10">
+      <section className="mb-7">
         <h2 className="mb-3 font-mono text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">
           {t('proj.detail.screenshots')}
         </h2>
