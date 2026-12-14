@@ -4,6 +4,7 @@ import Link from 'next/link';
 import aboutStageImg from '@/assets/profile-mahdavikia.jpg';
 import CertificatesGrid from '@/components/CertificatesGrid';
 import CopyEmailButton from '@/components/CopyEmailButton';
+import ExperienceList from '@/components/ExperienceList';
 import ProjectCard from '@/components/ProjectCard';
 import Reveal from '@/components/Reveal';
 import TopBar from '@/components/TopBar';
@@ -131,42 +132,16 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
               <p className="mt-1 text-sm text-zinc-400">{t('exp.sub')}</p>
             </div>
 
-            <div className="group/list divide-y divide-zinc-900 border-t border-zinc-900">
-              {featuredExperiences.map((item) => (
-                <article
-                  key={item.id}
-                  className="grid gap-2 py-6 transition-opacity duration-200 sm:grid-cols-[140px_1fr] sm:gap-6 md:group-hover/list:opacity-50 md:hover:!opacity-100"
-                >
-                  <div className="font-mono text-xs text-zinc-400">{item.period}</div>
+            <ExperienceList items={featuredExperiences} lang={lang} showFilters={false} />
 
-                  <div>
-                    <h3 className="text-base font-semibold text-[#FAFAFA]">{item.role}</h3>
-                    <p className="mb-2 text-xs text-zinc-400">{item.organization}</p>
-                    {item.description && (
-                      <p className="mb-3 text-sm leading-relaxed text-zinc-300">{item.description}</p>
-                    )}
-
-                    <ul className="mb-3 list-disc space-y-1 pl-4 text-xs leading-relaxed text-zinc-400 sm:text-sm">
-                      {item.highlights.map((hl, i) => (
-                        <li key={i}>{hl}</li>
-                      ))}
-                    </ul>
-
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <p className="font-mono text-[11px] text-zinc-500">{item.tags.join(' · ')}</p>
-                      {item.projectSlug && (
-                        <Link
-                          href={`/${lang}/projects/${item.projectSlug}`}
-                          className="group/link inline-flex items-center gap-1 font-mono text-xs text-[#FAFAFA] underline-offset-4 hover:underline"
-                        >
-                          <span>{t('exp.relatedProject')}</span>
-                          <span aria-hidden="true" className="inline-block transition-transform duration-200 group-hover/link:translate-x-0.5">→</span>
-                        </Link>
-                      )}
-                    </div>
-                  </div>
-                </article>
-              ))}
+            <div className="mt-6">
+              <Link
+                href={`/${lang}/experience`}
+                className="group/link inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[#FAFAFA] underline-offset-4 hover:underline"
+              >
+                <span>{lang === 'en' ? 'View all experience' : 'Lihat semua pengalaman'}</span>
+                <span aria-hidden="true" className="inline-block transition-transform duration-200 group-hover/link:translate-x-0.5">→</span>
+              </Link>
             </div>
           </section>
         </Reveal>
