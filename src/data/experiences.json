@@ -1,0 +1,148 @@
+[
+  {
+    "id": "salesflow-po",
+    "featured": true,
+    "category": "engineering",
+    "period": {
+      "en": "2026-01 — Present",
+      "id": "2026-01 — Sekarang"
+    },
+    "role": {
+      "en": "Product Owner, Mobile Dev & QA · SalesFlow",
+      "id": "Product Owner, Mobile Dev & QA · SalesFlow"
+    },
+    "organization": "SalesFlow (B2B SaaS)",
+    "description": {
+      "en": "Defined the B2B sales workflow, built multi-role Flutter mobile dashboards, and verified ASP.NET Core + PostgreSQL API contracts on Cloud Run.",
+      "id": "Merumuskan alur penjualan B2B, membangun dashboard mobile Flutter multi-peran, dan memverifikasi kontrak API ASP.NET Core + PostgreSQL di Cloud Run."
+    },
+    "highlights": {
+      "en": [
+        "Product: Designed the 5-stage document workflow (Quotation → Purchase Order → Sales Order → Invoice → Payment) and role boundaries.",
+        "Mobile Dev: Built Flutter modules for multi-role dashboards (Sales Rep, Manager, Finance, Admin) integrated with the backend API.",
+        "QA / Testing: Executed functional, approval-flow regression, and API contract verification prior to Google Play and web releases."
+      ],
+      "id": [
+        "Product: Merancang alur 5 dokumen (Quotation → Purchase Order → Sales Order → Invoice → Payment) dan batasan peran.",
+        "Mobile Dev: Membangun modul Flutter untuk dashboard multi-peran (Sales Rep, Manager, Finance, Admin) yang terintegrasi dengan API backend.",
+        "QA / Testing: Menjalankan pengujian fungsional, regresi alur persetujuan, dan verifikasi kontrak API sebelum rilis Google Play dan web."
+      ]
+    },
+    "tags": ["Product Ownership", "Mobile Dev", "Software Testing", "Flutter", "ASP.NET Core"],
+    "projectSlug": "salesflow"
+  },
+  {
+    "id": "himit-pens",
+    "featured": true,
+    "category": "committee",
+    "period": {
+      "en": "2025-01 — Present",
+      "id": "2025-01 — Sekarang"
+    },
+    "role": {
+      "en": "Executive Board",
+      "id": "Badan Eksekutif"
+    },
+    "organization": "HIMIT PENS",
+    "location": "Surabaya",
+    "description": {
+      "en": "Executive board member of the Informatics Engineering Student Association at PENS.",
+      "id": "Pengurus badan eksekutif Himpunan Mahasiswa Teknik Informatika PENS."
+    },
+    "highlights": {
+      "en": [
+        "Organized student department initiatives and technical community programs."
+      ],
+      "id": [
+        "Mengelola program kerja mahasiswa jurusan Teknik Informatika PENS."
+      ]
+    },
+    "tags": ["Leadership", "Student Organization"]
+  },
+  {
+    "id": "futsal-treasurer",
+    "featured": true,
+    "category": "committee",
+    "period": {
+      "en": "2025-01 — Present",
+      "id": "2025-01 — Sekarang"
+    },
+    "role": {
+      "en": "Treasurer",
+      "id": "Bendahara"
+    },
+    "organization": "Futsal Student Activity Unit (UKM Futsal PENS)",
+    "location": "Surabaya",
+    "description": {
+      "en": "Managing cash flow, operational budgets, and tournament funding for the campus futsal unit.",
+      "id": "Mengelola kas, anggaran operasional, dan pendanaan kegiatan UKM futsal."
+    },
+    "highlights": {
+      "en": [
+        "Maintained transparent budget tracking and activity financial reports."
+      ],
+      "id": [
+        "Menyusun pencatatan anggaran dan laporan keuangan kegiatan secara transparan."
+      ]
+    },
+    "tags": ["Finance", "Budgeting"]
+  },
+  {
+    "id": "eltrodissa-pens",
+    "featured": true,
+    "category": "teaching",
+    "period": {
+      "en": "2024-09 — Present",
+      "id": "2024-09 — Sekarang"
+    },
+    "role": {
+      "en": "Head of Program Curriculum",
+      "id": "Head of Program Curriculum"
+    },
+    "organization": "Eltrodissa PENS",
+    "location": "Surabaya",
+    "description": {
+      "en": "Designing learning curricula and tutoring computer skills for students with special needs.",
+      "id": "Menyusun kurikulum program dan menjadi tutor komputer untuk siswa berkebutuhan khusus."
+    },
+    "highlights": {
+      "en": [
+        "Built accessible computer literacy modules.",
+        "Mentored students hands-on in weekly sessions."
+      ],
+      "id": [
+        "Menyusun modul literasi komputer yang mudah diakses.",
+        "Mendampingi siswa secara langsung pada sesi mingguan."
+      ]
+    },
+    "tags": ["Curriculum Design", "Teaching", "Accessibility"]
+  },
+  {
+    "id": "gdgoc-its",
+    "featured": false,
+    "category": "community",
+    "period": {
+      "en": "2024-09 — 2025-08",
+      "id": "2024-09 — 2025-08"
+    },
+    "role": {
+      "en": "Member",
+      "id": "Anggota"
+    },
+    "organization": "GDGoC ITS",
+    "location": "Surabaya",
+    "description": {
+      "en": "Active member of Google Developer Groups on Campus at ITS.",
+      "id": "Anggota aktif Google Developer Groups on Campus, ITS."
+    },
+    "highlights": {
+      "en": [
+        "Participated in developer workshops and peer learning sessions."
+      ],
+      "id": [
+        "Mengikuti workshop pengembang dan sesi belajar bersama komunitas."
+      ]
+    },
+    "tags": ["Community", "Google Technologies"]
+  }
+]

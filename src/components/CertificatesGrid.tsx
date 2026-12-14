@@ -2,30 +2,31 @@
 
 import { useState } from 'react';
 import Lightbox from '@/components/Lightbox';
-import type { CertificateCategory, CertificateItem } from '@/data/certificates';
 import type { Lang } from '@/i18n/ui';
 import { useTranslations } from '@/i18n/utils';
+import type { LocalizedCertificate } from '@/lib/content';
+import type { CertificateCategory } from '@/types/portfolio';
 
 export default function CertificatesGrid({
   items,
   lang,
   showFilters = true,
 }: {
-  items: CertificateItem[];
+  items: LocalizedCertificate[];
   lang: Lang;
   showFilters?: boolean;
 }) {
   const t = useTranslations(lang);
   const [filter, setFilter] = useState<'all' | CertificateCategory>('all');
-  const [preview, setPreview] = useState<CertificateItem | null>(null);
+  const [preview, setPreview] = useState<LocalizedCertificate | null>(null);
 
   const allCategories: { key: 'all' | CertificateCategory; label: string }[] = [
     { key: 'all', label: t('cert.filter.all') },
     { key: 'competition', label: t('cert.filter.competition') },
     { key: 'course', label: t('cert.filter.course') },
     { key: 'language', label: t('cert.filter.language') },
-    { key: 'webinar', label: t('cert.filter.webinar') },
     { key: 'committee', label: t('cert.filter.committee') },
+    { key: 'volunteering', label: t('cert.filter.volunteering') },
   ];
   const categories = allCategories.filter(
     (c) => c.key === 'all' || items.some((item) => item.category === c.key)
@@ -33,6 +34,13 @@ export default function CertificatesGrid({
 
   const hasFilters = showFilters && categories.length > 2;
   const visible = !hasFilters || filter === 'all' ? items : items.filter((c) => c.category === filter);
+
+  const isImageProof = (file?: string) =>
+    Boolean(file && /\.(png|jpe?g|webp|gif)$/i.test(file));
+
+  const previewSrc = preview && isImageProof(preview.proofFile) ? preview.proofFile! : null;
+  const previewUrl =
+    preview?.verifyUrl ?? (preview?.proofFile && !isImageProof(preview.proofFile) ? preview.proofFile : undefined);
 
   return (
     <>
@@ -59,14 +67,14 @@ export default function CertificatesGrid({
       ) : (
         <div className="group/list divide-y divide-[var(--border)] border-t border-b border-[var(--border)]">
           {visible.map((cert) => {
-            const hasProof = Boolean(cert.image || cert.credentialUrl);
+            const hasProof = Boolean(cert.proofFile || cert.verifyUrl);
             const rowContent = (
               <>
-                <span className="font-mono text-xs text-[var(--muted)]">{cert.date}</span>
+                <span className="font-mono text-xs text-[var(--muted)]">{cert.year}</span>
 
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
-                    <h2 className="text-sm font-semibold text-[var(--text)] sm:text-base">{cert.title[lang]}</h2>
+                    <h2 className="text-sm font-semibold text-[var(--text)] sm:text-base">{cert.title}</h2>
                     <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--muted)]">
                       {t(`cert.filter.${cert.category}` as const)}
                     </span>
@@ -77,7 +85,7 @@ export default function CertificatesGrid({
                 {(cert.result || hasProof) && (
                   <div className="flex flex-wrap items-center gap-3 text-xs sm:justify-end sm:text-right">
                     {cert.result && (
-                      <span className="font-mono font-medium text-[var(--text)]">{cert.result[lang]}</span>
+                      <span className="font-mono font-medium text-[var(--text)]">{cert.result}</span>
                     )}
                     {hasProof && (
                       <span className="inline-flex items-center gap-0.5 font-mono text-xs text-[var(--muted)]">
@@ -113,15 +121,15 @@ export default function CertificatesGrid({
 
       <Lightbox
         open={Boolean(preview)}
-        src={preview?.image ?? null}
-        alt={preview ? (preview.alt?.[lang] ?? preview.title[lang]) : ''}
-        title={preview?.title[lang]}
+        src={previewSrc}
+        alt={preview?.title ?? ''}
+        title={preview?.title}
         meta={
           preview
-            ? [preview.issuer, preview.date, preview.result?.[lang]].filter(Boolean).join(' · ')
+            ? [preview.issuer, preview.year, preview.result].filter(Boolean).join(' · ')
             : undefined
         }
-        externalUrl={preview?.credentialUrl}
+        externalUrl={previewUrl}
         externalLabel={lang === 'en' ? 'Open original / Verify ↗' : 'Buka tautan / Verifikasi ↗'}
         lang={lang}
         onClose={() => setPreview(null)}

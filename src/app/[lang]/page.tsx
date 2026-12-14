@@ -7,12 +7,11 @@ import CopyEmailButton from '@/components/CopyEmailButton';
 import ProjectCard from '@/components/ProjectCard';
 import Reveal from '@/components/Reveal';
 import TopBar from '@/components/TopBar';
-import { certificates } from '@/data/certificates';
-import { experiences } from '@/data/experience';
 import { profile } from '@/data/profile';
 import { projects } from '@/data/projects';
 import type { Lang } from '@/i18n/ui';
 import { useTranslations } from '@/i18n/utils';
+import { getFeaturedCertificates, getFeaturedExperiences } from '@/lib/content';
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = (await params) as { lang: Lang };
@@ -23,15 +22,12 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   };
 }
 
-const NOTABLE_CERT_IDS = ['toeic-875', 'pmw-2025', 'sic-batch8-stage2', 'ukbi-688'] as const;
-
 export default async function HomePage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = (await params) as { lang: Lang };
   const t = useTranslations(lang);
   const featuredProjects = projects.filter((p) => p.featured);
-  const notableCerts = NOTABLE_CERT_IDS.map((id) => certificates.find((c) => c.id === id)).filter(
-    (c): c is (typeof certificates)[number] => Boolean(c)
-  );
+  const featuredExperiences = getFeaturedExperiences(lang);
+  const notableCerts = getFeaturedCertificates(lang);
   const year = new Date().getFullYear();
 
   const coreLines: { label: Record<Lang, string>; items: string }[] = [
@@ -136,22 +132,22 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
             </div>
 
             <div className="group/list divide-y divide-zinc-900 border-t border-zinc-900">
-              {experiences.map((item) => (
+              {featuredExperiences.map((item) => (
                 <article
                   key={item.id}
                   className="grid gap-2 py-6 transition-opacity duration-200 sm:grid-cols-[140px_1fr] sm:gap-6 md:group-hover/list:opacity-50 md:hover:!opacity-100"
                 >
-                  <div className="font-mono text-xs text-zinc-400">
-                    {item.startDate} — {item.endDate === 'Present' && lang === 'id' ? 'Sekarang' : item.endDate}
-                  </div>
+                  <div className="font-mono text-xs text-zinc-400">{item.period}</div>
 
                   <div>
-                    <h3 className="text-base font-semibold text-[#FAFAFA]">{item.title[lang]}</h3>
+                    <h3 className="text-base font-semibold text-[#FAFAFA]">{item.role}</h3>
                     <p className="mb-2 text-xs text-zinc-400">{item.organization}</p>
-                    <p className="mb-3 text-sm leading-relaxed text-zinc-300">{item.description[lang]}</p>
+                    {item.description && (
+                      <p className="mb-3 text-sm leading-relaxed text-zinc-300">{item.description}</p>
+                    )}
 
                     <ul className="mb-3 list-disc space-y-1 pl-4 text-xs leading-relaxed text-zinc-400 sm:text-sm">
-                      {item.highlights[lang].map((hl, i) => (
+                      {item.highlights.map((hl, i) => (
                         <li key={i}>{hl}</li>
                       ))}
                     </ul>
