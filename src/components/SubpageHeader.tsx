@@ -16,7 +16,7 @@ export default function SubpageHeader({ lang }: { lang: Lang }) {
         href={`/${lang}`}
         className="text-sm font-semibold tracking-[-0.03em] text-[#FAFAFA] transition-opacity hover:opacity-80"
       >
-        ← Mahdavikia<span className="text-[#71717A]">.</span>
+        Mahdavikia<span className="text-[#71717A]">.</span>
       </Link>
 
       <div className="flex items-center gap-1.5 font-mono text-xs text-[#A1A1AA]" aria-label="Language switcher">

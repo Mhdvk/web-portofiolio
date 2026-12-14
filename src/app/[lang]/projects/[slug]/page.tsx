@@ -30,14 +30,26 @@ export async function generateMetadata({
 
 export default async function ProjectDetailPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ lang: string; slug: string }>;
+  searchParams: Promise<{ from?: string }>;
 }) {
   const { lang, slug } = (await params) as { lang: Lang; slug: string };
+  const { from } = await searchParams;
   const project = projects.find((p) => p.slug === slug);
   if (!project) notFound();
 
   const t = useTranslations(lang);
+  const fromHome = from === 'home';
+  const backHref = fromHome ? `/${lang}` : `/${lang}/projects`;
+  const backLabel = fromHome
+    ? lang === 'en'
+      ? 'Back to Home'
+      : 'Kembali ke Beranda'
+    : lang === 'en'
+      ? 'Back to Projects'
+      : 'Semua Proyek';
   const roleLines = project.role[lang].split('\n').map((l) => l.trim()).filter(Boolean);
   const firstParts = roleLines[0].split(':');
   const roleTitle = firstParts[0].trim();
@@ -50,8 +62,12 @@ export default async function ProjectDetailPage({
     <main className="mx-auto max-w-3xl px-6 py-10 md:py-14">
       <SubpageHeader lang={lang} />
 
-      <Link href={`/${lang}/projects`} className="mb-4 inline-block font-mono text-xs text-[var(--muted)] hover:text-[var(--text)]">
-        ← {t('proj.back')}
+      <Link
+        href={backHref}
+        className="mb-6 inline-flex items-center gap-1.5 text-sm text-zinc-400 transition-colors hover:text-[#FAFAFA]"
+      >
+        <span aria-hidden="true">←</span>
+        <span>{backLabel}</span>
       </Link>
 
       <header className="mb-5">

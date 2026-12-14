@@ -109,7 +109,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
 
             <div className="group/list grid grid-cols-1 gap-5 sm:grid-cols-2">
               {featuredProjects.map((project) => (
-                <ProjectCard key={project.id} project={project} lang={lang} />
+                <ProjectCard key={project.id} project={project} lang={lang} fromHome />
               ))}
             </div>
 

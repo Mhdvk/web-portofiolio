@@ -2,9 +2,17 @@ import Link from 'next/link';
 import type { ProjectItem } from '@/data/projects';
 import type { Lang } from '@/i18n/ui';
 
-export default function ProjectCard({ project, lang }: { project: ProjectItem; lang: Lang }) {
+export default function ProjectCard({
+  project,
+  lang,
+  fromHome = false,
+}: {
+  project: ProjectItem;
+  lang: Lang;
+  fromHome?: boolean;
+}) {
   const previewSrc = project.preview ?? project.images[0]?.src;
-  const caseStudyHref = `/${lang}/projects/${project.slug}`;
+  const caseStudyHref = `/${lang}/projects/${project.slug}${fromHome ? '?from=home' : ''}`;
 
   return (
     <article className="group relative flex cursor-pointer flex-col overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)] transition-[colors,opacity] duration-200 hover:border-zinc-700 focus-within:ring-1 focus-within:ring-zinc-500 md:group-hover/list:opacity-50 md:hover:!opacity-100">
