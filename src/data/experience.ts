@@ -20,8 +20,8 @@ export const experiences: ExperienceItem[] = [
     id: 'salesflow-po',
     category: 'work',
     title: {
-      en: 'Product Owner · SalesFlow',
-      id: 'Product Owner · SalesFlow',
+      en: 'Product Owner, Mobile Developer & Software Tester · SalesFlow',
+      id: 'Product Owner, Mobile Developer & Software Tester · SalesFlow',
     },
     organization: 'SalesFlow (B2B SaaS)',
     startDate: '2026-01',
@@ -33,14 +33,14 @@ export const experiences: ExperienceItem[] = [
     highlights: {
       en: [
         'Aligned 5-stage document flow: Quotation, Purchase Order, Sales Order, Invoice, and Payment.',
-        'Coordinated web app and Flutter mobile release cycles.',
+        'Built Flutter mobile screens and ran functional, regression, and API contract testing before Google Play and web releases.',
       ],
       id: [
         'Menyelaraskan alur 5 dokumen: Quotation, Purchase Order, Sales Order, Invoice, dan Payment.',
-        'Mengkoordinasikan siklus rilis web app dan aplikasi mobile Flutter.',
+        'Membangun layar mobile Flutter serta menjalankan pengujian fungsional, regresi, dan kontrak API sebelum rilis Google Play dan web.',
       ],
     },
-    tags: ['Product Ownership', 'ASP.NET Core', 'Flutter', 'PostgreSQL', 'Cloud Run'],
+    tags: ['Product Ownership', 'Mobile Dev', 'Software Testing', 'Flutter', 'ASP.NET Core'],
     projectSlug: 'salesflow',
   },
   {
