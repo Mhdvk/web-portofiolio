@@ -25,20 +25,16 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
   return (
     <>
       <section className="relative grid items-center gap-8 pb-10 md:grid-cols-[1fr_210px]">
-        <div
-          className="pointer-events-none absolute -top-12 left-1/3 -z-10 h-64 w-64 rounded-full bg-[var(--accent-soft)] blur-3xl"
-          aria-hidden="true"
-        />
         <div>
-          <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-[var(--accent)]/30 bg-[var(--accent-soft)] px-3 py-1 font-mono text-xs font-medium text-[var(--accent)]">
-            <span className="h-2 w-2 animate-pulse rounded-full bg-[var(--accent)]" aria-hidden="true" />
+          <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 font-mono text-xs font-medium text-[var(--muted)]">
+            <span className="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true" />
             {t('home.status')}
           </p>
 
           <h1 className="mb-3 text-3xl font-extrabold tracking-tight text-[var(--text)] sm:text-5xl">
             {profile.name}
           </h1>
-          <p className="mb-4 font-mono text-base font-medium text-[var(--accent)] sm:text-lg">
+          <p className="mb-4 font-mono text-base font-medium text-[var(--muted)] sm:text-lg">
             {t('home.role')}
           </p>
           <p className="mb-6 max-w-2xl text-base leading-relaxed text-[var(--muted)]">
@@ -48,7 +44,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
           <div className="flex flex-wrap gap-3">
             <Link
               href={`/${lang}/projects`}
-              className="rounded-xl bg-[var(--accent-solid)] px-5 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+              className="rounded-xl bg-[var(--accent-solid)] px-5 py-2.5 text-sm font-semibold text-[var(--accent-fg)] transition-colors hover:bg-[var(--accent-solid-hover)]"
             >
               {t('home.cta.projects')}
             </Link>
@@ -69,7 +65,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
         </div>
 
         <div className="mx-auto flex flex-col items-center">
-          <div className="relative h-44 w-44 overflow-hidden rounded-full border-2 border-[var(--accent)]/40 bg-[var(--surface)] p-1 shadow-xl">
+          <div className="relative h-44 w-44 overflow-hidden rounded-full border border-[#27272A] bg-[#18181B] p-1">
             <Image
               src={profileImg}
               alt={lang === 'en' ? `Photo of ${profile.name}` : `Foto ${profile.name}`}
@@ -83,15 +79,6 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
             <strong className="text-[var(--text)]">{profile.shortName}</strong> · SBY, ID
           </span>
         </div>
-      </section>
-
-      <section className="mb-10 grid grid-cols-3 gap-3">
-        {profile.stats.map((stat) => (
-          <div key={stat.key} className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 text-center sm:text-left">
-            <div className="font-mono text-2xl font-bold text-[var(--accent)] sm:text-3xl">{stat.value}</div>
-            <div className="mt-0.5 text-xs text-[var(--muted)] sm:text-sm">{t(stat.key)}</div>
-          </div>
-        ))}
       </section>
 
       <section className="mb-12">
@@ -131,7 +118,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
         <div className="flex flex-wrap gap-3">
           <Link
             href={`/${lang}/contact`}
-            className="rounded-xl bg-[var(--accent-solid)] px-4 py-2 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+            className="rounded-xl bg-[var(--accent-solid)] px-4 py-2 text-sm font-semibold text-[var(--accent-fg)] transition-colors hover:bg-[var(--accent-solid-hover)]"
           >
             {t('home.cta.contact')}
           </Link>

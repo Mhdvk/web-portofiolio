@@ -36,7 +36,7 @@ export default function CertificatesGrid({
             type="button"
             onClick={() => setFilter(cat.key)}
             aria-pressed={filter === cat.key}
-            className="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-medium text-[var(--muted)] transition-colors aria-[pressed=true]:border-[var(--accent)] aria-[pressed=true]:bg-[var(--accent-soft)] aria-[pressed=true]:text-[var(--accent)]"
+            className="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-medium text-[var(--muted)] transition-colors aria-[pressed=true]:border-[var(--accent-soft-border)] aria-[pressed=true]:bg-[var(--accent-soft)] aria-[pressed=true]:text-[var(--accent-soft-fg)]"
           >
             {cat.label}
           </button>
@@ -74,7 +74,7 @@ export default function CertificatesGrid({
                   )}
 
                   <div className="mb-2 flex items-center justify-between gap-2 font-mono text-xs">
-                    <span className="rounded bg-[var(--accent-soft)] px-2 py-0.5 text-[11px] uppercase text-[var(--accent)]">
+                    <span className="rounded border border-[var(--accent-soft-border)] bg-[var(--accent-soft)] px-2 py-0.5 text-[11px] uppercase text-[var(--accent-soft-fg)]">
                       {t(`cert.filter.${cert.category}` as const)}
                     </span>
                     <span className="text-[var(--muted)]">{cert.date}</span>

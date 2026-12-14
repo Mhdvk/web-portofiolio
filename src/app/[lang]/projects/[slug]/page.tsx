@@ -125,7 +125,7 @@ export default async function ProjectDetailPage({
             href={project.demoUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-lg bg-[var(--accent-solid)] px-4 py-2 text-sm font-semibold text-white hover:opacity-90"
+            className="rounded-lg bg-[var(--accent-solid)] px-4 py-2 text-sm font-semibold text-[var(--accent-fg)] transition-colors hover:bg-[var(--accent-solid-hover)]"
           >
             Live Demo ↗
           </a>

@@ -116,7 +116,7 @@ export default function ContactForm({ lang }: { lang: Lang }) {
         <button
           type="submit"
           disabled={sending}
-          className="w-full rounded-lg bg-[var(--accent-solid)] px-4 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-50"
+          className="w-full rounded-lg bg-[var(--accent-solid)] px-4 py-2.5 text-sm font-semibold text-[var(--accent-fg)] transition-colors hover:bg-[var(--accent-solid-hover)] disabled:opacity-50"
         >
           {sending ? t('contact.form.sending') : t('contact.form.send')}
         </button>

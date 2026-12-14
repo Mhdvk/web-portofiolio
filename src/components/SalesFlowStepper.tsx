@@ -23,7 +23,7 @@ export default function SalesFlowStepper({ lang }: { lang: Lang }) {
             type="button"
             onClick={() => setActive(idx)}
             aria-pressed={active === idx}
-            className="rounded-md border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 font-mono text-xs font-medium text-[var(--text)] transition-colors aria-[pressed=true]:border-[var(--accent)] aria-[pressed=true]:bg-[var(--accent-soft)] aria-[pressed=true]:text-[var(--accent)]"
+            className="rounded-md border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 font-mono text-xs font-medium text-[var(--text)] transition-colors aria-[pressed=true]:border-[var(--accent-soft-border)] aria-[pressed=true]:bg-[var(--accent-soft)] aria-[pressed=true]:text-[var(--accent-soft-fg)]"
           >
             0{idx + 1} {stage.title}
           </button>

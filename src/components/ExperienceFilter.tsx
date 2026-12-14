@@ -35,7 +35,7 @@ export default function ExperienceFilter({
             type="button"
             onClick={() => setFilter(cat.key)}
             aria-pressed={filter === cat.key}
-            className="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-medium text-[var(--muted)] transition-colors aria-[pressed=true]:border-[var(--accent)] aria-[pressed=true]:bg-[var(--accent-soft)] aria-[pressed=true]:text-[var(--accent)]"
+            className="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-medium text-[var(--muted)] transition-colors aria-[pressed=true]:border-[var(--accent-soft-border)] aria-[pressed=true]:bg-[var(--accent-soft)] aria-[pressed=true]:text-[var(--accent-soft-fg)]"
           >
             {cat.label}
           </button>
@@ -51,7 +51,7 @@ export default function ExperienceFilter({
           {visible.map((item) => (
             <article key={item.id} className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
               <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-                <span className="rounded bg-[var(--accent-soft)] px-2 py-0.5 font-mono text-[11px] font-medium uppercase text-[var(--accent)]">
+                <span className="rounded border border-[var(--accent-soft-border)] bg-[var(--accent-soft)] px-2 py-0.5 font-mono text-[11px] font-medium uppercase text-[var(--accent-soft-fg)]">
                   {t(`exp.filter.${item.category}` as const)}
                 </span>
                 <span className="font-mono text-xs text-[var(--muted)]">

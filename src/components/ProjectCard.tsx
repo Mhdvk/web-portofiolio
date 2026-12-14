@@ -3,7 +3,17 @@ import type { ProjectItem } from '@/data/projects';
 import type { Lang } from '@/i18n/ui';
 import { useTranslations } from '@/i18n/utils';
 
-export default function ProjectCard({ project, lang }: { project: ProjectItem; lang: Lang }) {
+export default function ProjectCard({
+  project,
+  lang,
+  activeTag,
+  onTagClick,
+}: {
+  project: ProjectItem;
+  lang: Lang;
+  activeTag?: string;
+  onTagClick?: (tag: string) => void;
+}) {
   const t = useTranslations(lang);
   const previewSrc = project.preview ?? project.images[0]?.src;
 
@@ -29,7 +39,7 @@ export default function ProjectCard({ project, lang }: { project: ProjectItem; l
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-[var(--muted)]">
             <span>{project.categories.map((c) => c.toUpperCase()).join(' · ')} · {project.year}</span>
             {project.featured && (
-              <span className="rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--accent)]">
+              <span className="rounded-full border border-[var(--accent-soft-border)] bg-[var(--accent-soft)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--accent-soft-fg)]">
                 {t('proj.featured')}
               </span>
             )}
@@ -44,12 +54,32 @@ export default function ProjectCard({ project, lang }: { project: ProjectItem; l
         </div>
 
         <div>
-          <div className="mb-4 flex flex-wrap gap-1.5">
-            {project.techStack.slice(0, 5).map((tech) => (
-              <span key={tech} className="rounded border border-[var(--border)] bg-[var(--surface-2)] px-2 py-0.5 font-mono text-[11px] text-[var(--muted)]">
-                {tech}
-              </span>
-            ))}
+          <div className="relative z-10 mb-4 flex flex-wrap gap-1.5">
+            {project.techStack.slice(0, 5).map((tech) => {
+              const isSelected = activeTag?.toLowerCase() === tech.toLowerCase();
+              if (onTagClick) {
+                return (
+                  <button
+                    key={tech}
+                    type="button"
+                    onClick={() => onTagClick(tech)}
+                    aria-pressed={isSelected}
+                    className={`rounded border px-2 py-0.5 font-mono text-[11px] transition-colors ${
+                      isSelected
+                        ? 'border-[var(--accent-soft-border)] bg-[var(--accent-soft)] text-[var(--accent-soft-fg)]'
+                        : 'border-[var(--border)] bg-[var(--surface-2)] text-[var(--muted)] hover:border-[var(--accent-soft-border)] hover:text-[var(--text)]'
+                    }`}
+                  >
+                    {tech}
+                  </button>
+                );
+              }
+              return (
+                <span key={tech} className="rounded border border-[var(--border)] bg-[var(--surface-2)] px-2 py-0.5 font-mono text-[11px] text-[var(--muted)]">
+                  {tech}
+                </span>
+              );
+            })}
           </div>
 
           <div className="relative z-10 flex flex-wrap items-center gap-3 border-t border-[var(--border)] pt-3 text-xs font-medium">
