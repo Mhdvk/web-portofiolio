@@ -16,13 +16,16 @@ export default function ExperienceFilter({
   const t = useTranslations(lang);
   const [filter, setFilter] = useState<'all' | ExperienceCategory>('all');
 
-  const categories: { key: 'all' | ExperienceCategory; label: string }[] = [
+  const allCategories: { key: 'all' | ExperienceCategory; label: string }[] = [
     { key: 'all', label: t('exp.filter.all') },
     { key: 'work', label: t('exp.filter.work') },
     { key: 'freelance', label: t('exp.filter.freelance') },
     { key: 'organization', label: t('exp.filter.organization') },
     { key: 'certification', label: t('exp.filter.certification') },
   ];
+  const categories = allCategories.filter(
+    (c) => c.key === 'all' || items.some((item) => item.category === c.key)
+  );
 
   const visible = filter === 'all' ? items : items.filter((item) => item.category === filter);
 

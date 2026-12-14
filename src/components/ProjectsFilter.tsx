@@ -17,13 +17,16 @@ export default function ProjectsFilter({
   const [cat, setCat] = useState<'all' | ProjectCategory>('all');
   const [query, setQuery] = useState('');
 
-  const categories: { key: 'all' | ProjectCategory; label: string }[] = [
+  const allCategories: { key: 'all' | ProjectCategory; label: string }[] = [
     { key: 'all', label: t('proj.filter.all') },
     { key: 'ui-ux', label: t('proj.filter.uiux') },
     { key: 'web', label: t('proj.filter.web') },
     { key: 'mobile', label: t('proj.filter.mobile') },
     { key: 'backend', label: t('proj.filter.backend') },
   ];
+  const categories = allCategories.filter(
+    (c) => c.key === 'all' || projects.some((p) => p.categories.includes(c.key as ProjectCategory))
+  );
 
   const q = query.trim().toLowerCase();
   const visible = projects.filter((p) => {

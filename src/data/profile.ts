@@ -73,7 +73,7 @@ export const profile = {
     },
     {
       area: { en: 'UI/UX & Process', id: 'UI/UX & Proses' },
-      items: ['Figma', 'API Contracts', 'OpenAPI / Swagger', 'Agile / Product Ownership'],
+      items: ['Figma', 'API Contracts', 'Agile / Product Ownership'],
     },
     {
       area: { en: 'Tools & Cloud', id: 'Tools & Cloud' },

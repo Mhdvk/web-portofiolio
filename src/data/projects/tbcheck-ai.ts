@@ -23,8 +23,8 @@ export const tbcheckAi: ProjectItem = {
     id: 'Menghubungkan alur skrining gejala di aplikasi mobile ke layanan evaluasi risiko backend dengan saran AI dan rujukan klinik.',
   },
   role: {
-    en: 'Product Owner: defined product scope across the mobile app and backend risk-evaluation service.',
-    id: 'Product Owner: mengarahkan cakupan produk mobile + backend proyek akhir ini.',
+    en: 'Mobile & Backend Developer: built the mobile screening flow and backend risk-evaluation service.',
+    id: 'Mobile & Backend Developer: membangun alur skrining mobile dan layanan evaluasi risiko di backend.',
   },
   outcome: {
     en: 'End-to-end screening prototype integrating mobile intake, backend scoring, AI advice, and clinic referral.',
@@ -42,7 +42,7 @@ export const tbcheckAi: ProjectItem = {
       'Saran berbasis AI dan rujukan ke klinik untuk tindak lanjut',
     ],
   },
-  techStack: ['Mobile', 'Backend API', 'AI Advice', 'Risk Evaluation'],
+  techStack: ['Backend API', 'Mobile App', 'AI Advice', 'Risk Evaluation'],
   images: [],
   repoUrl: 'https://github.com/Mhdvk/TBCheck-AI',
   featured: false,

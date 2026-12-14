@@ -20,48 +20,30 @@ export const experiences: ExperienceItem[] = [
     id: 'salesflow-po',
     category: 'work',
     title: {
-      en: 'Product Owner, Mobile Developer & Software Tester · SalesFlow',
-      id: 'Product Owner, Mobile Developer & Software Tester · SalesFlow',
+      en: 'Product Owner, Mobile Dev & QA · SalesFlow',
+      id: 'Product Owner, Mobile Dev & QA · SalesFlow',
     },
     organization: 'SalesFlow (B2B SaaS)',
     startDate: '2026-01',
     endDate: 'Present',
     description: {
-      en: 'Defining the end-to-end B2B sales workflow and aligning ASP.NET Core + PostgreSQL API contracts on Cloud Run with Flutter mobile releases on Google Play.',
-      id: 'Merumuskan alur penjualan B2B end-to-end dan menyelaraskan kontrak API ASP.NET Core + PostgreSQL di Cloud Run dengan rilis aplikasi Flutter di Google Play.',
+      en: 'Defined the B2B sales workflow, built multi-role Flutter mobile dashboards, and verified ASP.NET Core + PostgreSQL API contracts on Cloud Run.',
+      id: 'Merumuskan alur penjualan B2B, membangun dashboard mobile Flutter multi-peran, dan memverifikasi kontrak API ASP.NET Core + PostgreSQL di Cloud Run.',
     },
     highlights: {
       en: [
-        'Aligned 5-stage document flow: Quotation, Purchase Order, Sales Order, Invoice, and Payment.',
-        'Built Flutter mobile screens and ran functional, regression, and API contract testing before Google Play and web releases.',
+        'Product: Designed the 5-stage document workflow (Quotation → Purchase Order → Sales Order → Invoice → Payment) and role boundaries.',
+        'Mobile Dev: Built Flutter modules for multi-role dashboards (Sales Rep, Manager, Finance, Admin) integrated with the backend API.',
+        'QA / Testing: Executed functional, approval-flow regression, and API contract verification prior to Google Play and web releases.',
       ],
       id: [
-        'Menyelaraskan alur 5 dokumen: Quotation, Purchase Order, Sales Order, Invoice, dan Payment.',
-        'Membangun layar mobile Flutter serta menjalankan pengujian fungsional, regresi, dan kontrak API sebelum rilis Google Play dan web.',
+        'Product: Merancang alur 5 dokumen (Quotation → Purchase Order → Sales Order → Invoice → Payment) dan batasan peran.',
+        'Mobile Dev: Membangun modul Flutter untuk dashboard multi-peran (Sales Rep, Manager, Finance, Admin) yang terintegrasi dengan API backend.',
+        'QA / Testing: Menjalankan pengujian fungsional, regresi alur persetujuan, dan verifikasi kontrak API sebelum rilis Google Play dan web.',
       ],
     },
     tags: ['Product Ownership', 'Mobile Dev', 'Software Testing', 'Flutter', 'ASP.NET Core'],
     projectSlug: 'salesflow',
-  },
-  {
-    id: 'sic-stage-2',
-    category: 'certification',
-    title: {
-      en: 'Stage 2 Participant · Samsung Innovation Campus Batch 8',
-      id: 'Peserta Stage 2 · Samsung Innovation Campus Batch 8',
-    },
-    organization: 'Samsung Innovation Campus',
-    startDate: '2026-01',
-    endDate: '2026',
-    description: {
-      en: 'Advanced to the second stage of Samsung Innovation Campus Batch 8.',
-      id: 'Lolos ke tahap kedua program Samsung Innovation Campus Batch 8.',
-    },
-    highlights: {
-      en: ['Selected for Stage 2 technical & project development track.'],
-      id: ['Terpilih masuk jalur pengembangan teknis & proyek Stage 2.'],
-    },
-    tags: ['IoT', 'AI', 'Software Engineering'],
   },
   {
     id: 'himit-pens',

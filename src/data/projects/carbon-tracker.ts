@@ -45,5 +45,5 @@ export const carbonTracker: ProjectItem = {
   techStack: ['Next.js', 'React', 'TypeScript', 'PostgreSQL', 'Leaflet', 'Recharts', 'Metabase'],
   images: [],
   repoUrl: 'https://github.com/Mhdvk/carbon-tracker-app',
-  featured: true,
+  featured: false,
 };

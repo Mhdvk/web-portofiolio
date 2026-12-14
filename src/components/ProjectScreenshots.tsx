@@ -3,7 +3,6 @@
 import { useRef, useState } from 'react';
 import Lightbox from '@/components/Lightbox';
 import type { Lang } from '@/i18n/ui';
-import { useTranslations } from '@/i18n/utils';
 
 export default function ProjectScreenshots({
   images,
@@ -12,17 +11,10 @@ export default function ProjectScreenshots({
   images: { src: string; alt: Record<Lang, string> }[];
   lang: Lang;
 }) {
-  const t = useTranslations(lang);
   const [activeIdx, setActiveIdx] = useState<number | null>(null);
   const trackRef = useRef<HTMLDivElement>(null);
 
-  if (images.length === 0) {
-    return (
-      <div className="rounded-xl border border-dashed border-[var(--border)] bg-[var(--surface)]/50 p-6 font-mono text-xs text-[var(--muted)]">
-        {t('proj.detail.noScreenshots')}
-      </div>
-    );
-  }
+  if (images.length === 0) return null;
 
   const active = activeIdx !== null ? images[activeIdx] : null;
   const hasMultiple = images.length > 1;

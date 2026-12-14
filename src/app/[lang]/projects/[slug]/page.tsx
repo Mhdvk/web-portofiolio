@@ -37,10 +37,12 @@ export default async function ProjectDetailPage({
   if (!project) notFound();
 
   const t = useTranslations(lang);
-  const roleParts = project.role[lang].split(':');
-  const roleTitle = roleParts[0].trim();
-  const roleNarrative = (roleParts.length > 1 ? roleParts.slice(1).join(':') : project.role[lang])
-    .trim()
+  const roleLines = project.role[lang].split('\n').map((l) => l.trim()).filter(Boolean);
+  const firstParts = roleLines[0].split(':');
+  const roleTitle = firstParts[0].trim();
+  const roleLead = firstParts.slice(1).join(':').trim();
+  const roleBullets = roleLines.length > 1 ? roleLines.slice(1) : [];
+  const roleNarrative = (roleLead || (roleBullets.length === 0 ? project.role[lang] : ''))
     .replace(/^./, (c) => c.toUpperCase());
 
   return (
@@ -100,7 +102,22 @@ export default async function ProjectDetailPage({
           <h2 className="mb-2 font-mono text-xs font-semibold uppercase tracking-wider text-[var(--text)]">
             {lang === 'en' ? 'Contributions & Outcome' : 'Kontribusi & Hasil'}
           </h2>
-          <p className="text-sm leading-relaxed text-[var(--muted)]">{roleNarrative}</p>
+          {roleBullets.length > 0 ? (
+            <ul className="space-y-1.5 text-sm leading-relaxed text-[var(--muted)]">
+              {roleBullets.map((line, i) => {
+                const idx = line.indexOf(':');
+                if (idx === -1) return <li key={i}>{line}</li>;
+                return (
+                  <li key={i}>
+                    <strong className="font-semibold text-[var(--text)]">{line.slice(0, idx + 1)}</strong>
+                    {line.slice(idx + 1)}
+                  </li>
+                );
+              })}
+            </ul>
+          ) : (
+            <p className="text-sm leading-relaxed text-[var(--muted)]">{roleNarrative}</p>
+          )}
           <p className="mt-2 text-sm leading-relaxed text-[var(--text)]">{project.outcome[lang]}</p>
         </section>
       </div>
@@ -122,12 +139,14 @@ export default async function ProjectDetailPage({
         </ul>
       </section>
 
-      <section className="mb-7">
-        <h2 className="mb-3 font-mono text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">
-          {t('proj.detail.screenshots')}
-        </h2>
-        <ProjectScreenshots images={project.images} lang={lang} />
-      </section>
+      {project.images.length > 0 && (
+        <section className="mb-7">
+          <h2 className="mb-3 font-mono text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">
+            {t('proj.detail.screenshots')}
+          </h2>
+          <ProjectScreenshots images={project.images} lang={lang} />
+        </section>
+      )}
 
       <section className="flex flex-wrap gap-3">
         {project.demoUrl && (

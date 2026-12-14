@@ -17,13 +17,17 @@ export default function CertificatesGrid({
   const [filter, setFilter] = useState<'all' | CertificateCategory>('all');
   const [preview, setPreview] = useState<CertificateItem | null>(null);
 
-  const categories: { key: 'all' | CertificateCategory; label: string }[] = [
+  const allCategories: { key: 'all' | CertificateCategory; label: string }[] = [
     { key: 'all', label: t('cert.filter.all') },
     { key: 'competition', label: t('cert.filter.competition') },
     { key: 'course', label: t('cert.filter.course') },
+    { key: 'language', label: t('cert.filter.language') },
     { key: 'webinar', label: t('cert.filter.webinar') },
     { key: 'committee', label: t('cert.filter.committee') },
   ];
+  const categories = allCategories.filter(
+    (c) => c.key === 'all' || items.some((item) => item.category === c.key)
+  );
 
   const visible = filter === 'all' ? items : items.filter((c) => c.category === filter);
 

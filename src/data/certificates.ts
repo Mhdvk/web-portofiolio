@@ -1,6 +1,6 @@
 import type { Lang } from '../i18n/ui';
 
-export type CertificateCategory = 'competition' | 'course' | 'webinar' | 'committee';
+export type CertificateCategory = 'competition' | 'course' | 'language' | 'webinar' | 'committee';
 
 export interface CertificateItem {
   id: string;
@@ -60,7 +60,7 @@ export const certificates: CertificateItem[] = [
   },
   {
     id: 'toeic-875',
-    category: 'course',
+    category: 'language',
     title: {
       en: 'English Proficiency · TOEIC',
       id: 'Bahasa Inggris · TOEIC',
@@ -74,7 +74,7 @@ export const certificates: CertificateItem[] = [
   },
   {
     id: 'ukbi-688',
-    category: 'course',
+    category: 'language',
     title: {
       en: 'Indonesian Proficiency · UKBI',
       id: 'Bahasa Indonesia · UKBI',

@@ -72,8 +72,8 @@ export const salesflow: ProjectItem = {
     id: 'Merancang alur 5 dokumen terpadu (Quotation → Purchase Order → Sales Order → Invoice → Payment) dengan API ASP.NET Core dan PostgreSQL.',
   },
   role: {
-    en: 'Product Owner, Mobile Developer & Software Tester: defined the B2B sales workflow, built Flutter mobile features, aligned ASP.NET Core API contracts, and ran functional, regression, and API testing before Google Play and web releases.',
-    id: 'Product Owner, Mobile Developer & Software Tester: merumuskan alur penjualan B2B, membangun fitur mobile Flutter, menyelaraskan kontrak API ASP.NET Core, serta menjalankan pengujian fungsional, regresi, dan API sebelum rilis Google Play dan web.',
+    en: 'Product Owner, Mobile Dev & QA:\nProduct: Designed the 5-stage document workflow (Quotation → Purchase Order → Sales Order → Invoice → Payment) and role boundaries.\nMobile Dev: Built Flutter modules for multi-role dashboards (Sales Rep, Manager, Finance, Admin) integrated with the backend API.\nQA / Testing: Executed functional, approval-flow regression, and API contract verification prior to Google Play and web releases.',
+    id: 'Product Owner, Mobile Dev & QA:\nProduct: Merancang alur 5 dokumen (Quotation → Purchase Order → Sales Order → Invoice → Payment) dan batasan peran.\nMobile Dev: Membangun modul Flutter untuk dashboard multi-peran (Sales Rep, Manager, Finance, Admin) yang terintegrasi dengan API backend.\nQA / Testing: Menjalankan pengujian fungsional, regresi alur persetujuan, dan verifikasi kontrak API sebelum rilis Google Play dan web.',
   },
   outcome: {
     en: 'Production deployment live on Cloud Run, web app at app.salesflow.web.id, and Android app published on Google Play.',

@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Muhammad Mahdavikia Abdillah | Backend, Web & Mobile Developer · QA & Software Tester',
-  description: 'Portfolio of Muhammad Mahdavikia Abdillah — Backend, Web & Mobile Developer & QA / Software Tester.',
+  title: 'Muhammad Mahdavikia Abdillah | Full-Stack & Mobile Developer',
+  description: 'Portfolio of Muhammad Mahdavikia Abdillah — Full-Stack & Mobile Developer.',
   icons: { icon: '/favicon.svg' },
 };
 
