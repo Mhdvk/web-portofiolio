@@ -224,19 +224,12 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
                 <div className="group relative aspect-[4/5] overflow-hidden rounded-xl border border-zinc-800/80 bg-zinc-950">
                   <Image
                     src={aboutStageImg}
-                    alt={lang === 'en' ? `${profile.name} at PENS Fest Surabaya` : `${profile.name} di PENS Fest Surabaya`}
+                    alt={`${profile.name} — Mt. Kelud, 1731 mdpl`}
                     fill
                     sizes="200px"
-                    className="object-cover object-top grayscale-[80%] brightness-[0.88] contrast-[1.06] transition-all duration-500 ease-out group-hover:grayscale-[15%] group-hover:brightness-95 motion-reduce:transition-none"
-                  />
-                  <div
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090B]/55 via-transparent to-[#09090B]/20"
-                    aria-hidden="true"
+                    className="object-cover object-[center_72%] grayscale-[35%] brightness-[0.98] contrast-[1.03] transition-all duration-500 ease-out group-hover:grayscale-0 group-hover:brightness-100 motion-reduce:transition-none"
                   />
                 </div>
-                <figcaption className="mt-2 font-mono text-xs text-zinc-500">
-                  PENS Fest · Surabaya
-                </figcaption>
               </figure>
             </div>
           </section>
