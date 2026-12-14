@@ -57,7 +57,7 @@ export const profile = {
   skills: [
     {
       area: { en: 'Frontend', id: 'Frontend' },
-      items: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Astro', 'Recharts', 'Leaflet'],
+      items: ['Next.js', 'React', 'Vite', 'TypeScript', 'Tailwind CSS'],
     },
     {
       area: { en: 'Mobile', id: 'Mobile' },
@@ -65,7 +65,7 @@ export const profile = {
     },
     {
       area: { en: 'Backend', id: 'Backend' },
-      items: ['ASP.NET Core', 'C#', 'Entity Framework Core', 'PostgreSQL', 'SQLite', 'MySQL', 'JWT & Sessions'],
+      items: ['ASP.NET Core', 'C#', 'Entity Framework Core', 'PostgreSQL', 'SQLite', 'JWT & Sessions'],
     },
     {
       area: { en: 'Testing & QA', id: 'Testing & QA' },
@@ -77,7 +77,7 @@ export const profile = {
     },
     {
       area: { en: 'Tools & Cloud', id: 'Tools & Cloud' },
-      items: ['Google Cloud Run', 'Cloudinary', 'Metabase', 'Git & GitHub', 'Vercel'],
+      items: ['Google Cloud Run', 'Metabase', 'Cloudinary', 'Git & GitHub', 'Vercel'],
     },
   ],
 } satisfies {
