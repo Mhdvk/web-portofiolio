@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import ProjectScreenshots from '@/components/ProjectScreenshots';
 import SalesFlowStepper from '@/components/SalesFlowStepper';
+import SubpageHeader from '@/components/SubpageHeader';
 import { profile } from '@/data/profile';
 import { projects } from '@/data/projects';
 import type { Lang } from '@/i18n/ui';
@@ -46,8 +47,10 @@ export default async function ProjectDetailPage({
     .replace(/^./, (c) => c.toUpperCase());
 
   return (
-    <>
-      <Link href={`/${lang}#projects`} className="mb-4 inline-block font-mono text-xs text-[var(--muted)] hover:text-[var(--text)]">
+    <main className="mx-auto max-w-3xl px-6 py-10 md:py-14">
+      <SubpageHeader lang={lang} />
+
+      <Link href={`/${lang}/projects`} className="mb-4 inline-block font-mono text-xs text-[var(--muted)] hover:text-[var(--text)]">
         ← {t('proj.back')}
       </Link>
 
@@ -181,6 +184,6 @@ export default async function ProjectDetailPage({
           </a>
         ))}
       </section>
-    </>
+    </main>
   );
 }

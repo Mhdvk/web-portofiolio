@@ -2,5 +2,5 @@ import { redirect } from 'next/navigation';
 
 export default async function ContactRedirect({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
-  redirect(`/${lang}#contact`);
+  redirect(`/${lang}`);
 }

@@ -9,9 +9,11 @@ import { useTranslations } from '@/i18n/utils';
 export default function CertificatesGrid({
   items,
   lang,
+  showFilters = true,
 }: {
   items: CertificateItem[];
   lang: Lang;
+  showFilters?: boolean;
 }) {
   const t = useTranslations(lang);
   const [filter, setFilter] = useState<'all' | CertificateCategory>('all');
@@ -29,12 +31,12 @@ export default function CertificatesGrid({
     (c) => c.key === 'all' || items.some((item) => item.category === c.key)
   );
 
-  const showFilters = items.length > 7;
-  const visible = !showFilters || filter === 'all' ? items : items.filter((c) => c.category === filter);
+  const hasFilters = showFilters && categories.length > 2;
+  const visible = !hasFilters || filter === 'all' ? items : items.filter((c) => c.category === filter);
 
   return (
     <>
-      {showFilters && (
+      {hasFilters && (
         <div className="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filter certificates">
           {categories.map((cat) => (
             <button
