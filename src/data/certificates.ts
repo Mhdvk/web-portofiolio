@@ -65,8 +65,9 @@ export const certificates: CertificateItem[] = [
       en: 'English Proficiency · TOEIC',
       id: 'Bahasa Inggris · TOEIC',
     },
-    issuer: 'ETS / PENS',
-    date: '2025',
+    issuer: 'ETS / PT International Test Center',
+    date: '2026',
+    credentialUrl: '/certificates/toeic-875.pdf',
     result: {
       en: 'Score: 875 / 990',
       id: 'Skor: 875 / 990',
@@ -81,6 +82,7 @@ export const certificates: CertificateItem[] = [
     },
     issuer: 'Badan Bahasa',
     date: '2025',
+    credentialUrl: '/certificates/ukbi-688.pdf',
     result: {
       en: 'Score: 688 / 800',
       id: 'Skor: 688 / 800',
@@ -109,6 +111,7 @@ export const certificates: CertificateItem[] = [
     },
     issuer: 'Institut Teknologi Sepuluh Nopember (ITS)',
     date: '2024',
+    credentialUrl: '/certificates/ini-lho-its-2024.pdf',
     result: {
       en: '1st Winner',
       id: 'Juara 1',

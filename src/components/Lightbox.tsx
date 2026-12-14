@@ -123,6 +123,15 @@ export default function Lightbox({
           )}
         </div>
       )}
+      {!src && externalUrl?.toLowerCase().endsWith('.pdf') && (
+        <div className="overflow-hidden rounded-lg border border-[var(--border)] bg-white">
+          <iframe
+            src={externalUrl}
+            title={title ?? alt}
+            className="h-[68vh] w-full"
+          />
+        </div>
+      )}
       {externalUrl && (
         <div className="mt-3 flex justify-end">
           <a
