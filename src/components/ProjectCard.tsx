@@ -28,8 +28,19 @@ export default function ProjectCard({
             className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center px-4 text-center font-mono text-xs text-[var(--muted)]">
-            {project.title}
+          <div
+            className="relative flex h-full w-full items-center justify-center bg-[#121215] px-4 text-center"
+            style={{
+              backgroundImage: 'radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px)',
+              backgroundSize: '16px 16px',
+            }}
+          >
+            <span className="absolute left-3 top-2.5 font-mono text-[10px] uppercase tracking-wider text-zinc-500">
+              {project.categories[0]} · {project.techStack[0]}
+            </span>
+            <span className="text-sm font-semibold tracking-tight text-zinc-100">
+              {project.title}
+            </span>
           </div>
         )}
       </div>

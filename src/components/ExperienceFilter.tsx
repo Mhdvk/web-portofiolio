@@ -47,42 +47,43 @@ export default function ExperienceFilter({
           {t('exp.empty')}
         </p>
       ) : (
-        <div className="space-y-4">
+        <div className="divide-y divide-[var(--border)] border-t border-[var(--border)]">
           {visible.map((item) => (
-            <article key={item.id} className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
-              <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-                <span className="rounded border border-[var(--accent-soft-border)] bg-[var(--accent-soft)] px-2 py-0.5 font-mono text-[11px] font-medium uppercase text-[var(--accent-soft-fg)]">
-                  {t(`exp.filter.${item.category}` as const)}
-                </span>
+            <article key={item.id} className="grid gap-3 py-7 md:grid-cols-[180px_1fr] md:gap-8">
+              <div className="flex flex-row items-baseline justify-between gap-2 md:flex-col md:justify-start">
                 <span className="font-mono text-xs text-[var(--muted)]">
                   {item.startDate} — {item.endDate === 'Present' && lang === 'id' ? 'Sekarang' : item.endDate}
                 </span>
+                <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--muted)]">
+                  {t(`exp.filter.${item.category}` as const)}
+                </span>
               </div>
 
-              <h2 className="text-lg font-bold text-[var(--text)]">{item.title[lang]}</h2>
-              <p className="mb-3 text-sm font-medium text-[var(--muted)]">{item.organization}</p>
-              <p className="mb-3 text-sm leading-relaxed text-[var(--muted)]">{item.description[lang]}</p>
+              <div>
+                <h2 className="text-lg font-bold text-[var(--text)]">{item.title[lang]}</h2>
+                <p className="mb-3 text-sm font-medium text-[var(--muted)]">{item.organization}</p>
+                <p className="mb-3 text-sm leading-relaxed text-[var(--muted)]">{item.description[lang]}</p>
 
-              <ul className="mb-4 list-disc space-y-1 pl-5 text-sm text-[var(--muted)]">
-                {item.highlights[lang].map((hl, i) => (
-                  <li key={i}>{hl}</li>
-                ))}
-              </ul>
-
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex flex-wrap gap-1.5">
-                  {item.tags.map((tag) => (
-                    <span key={tag} className="rounded border border-[var(--border)] bg-[var(--surface-2)] px-2 py-0.5 font-mono text-[11px] text-[var(--muted)]">
-                      {tag}
-                    </span>
+                <ul className="mb-4 list-disc space-y-1 pl-5 text-sm text-[var(--muted)]">
+                  {item.highlights[lang].map((hl, i) => (
+                    <li key={i}>{hl}</li>
                   ))}
-                </div>
+                </ul>
 
-                {item.projectSlug && (
-                  <Link href={`/${lang}/projects/${item.projectSlug}`} className="font-mono text-xs font-medium text-[var(--accent)] hover:underline">
-                    {t('exp.relatedProject')} →
-                  </Link>
-                )}
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <p className="font-mono text-xs text-[var(--muted)]">
+                    {item.tags.join(' · ')}
+                  </p>
+
+                  {item.projectSlug && (
+                    <Link
+                      href={`/${lang}/projects/${item.projectSlug}`}
+                      className="font-mono text-xs font-medium text-[var(--text)] underline-offset-4 hover:underline"
+                    >
+                      {t('exp.relatedProject')} →
+                    </Link>
+                  )}
+                </div>
               </div>
             </article>
           ))}

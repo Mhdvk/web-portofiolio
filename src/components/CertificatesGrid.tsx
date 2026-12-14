@@ -48,52 +48,36 @@ export default function CertificatesGrid({
           {t('cert.empty')}
         </p>
       ) : (
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="divide-y divide-[var(--border)] border-t border-b border-[var(--border)]">
           {visible.map((cert) => {
             const altText = cert.alt?.[lang] ?? cert.title[lang];
             return (
-              <article key={cert.id} className="flex flex-col justify-between rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
-                <div>
-                  {cert.image ? (
-                    <button
-                      type="button"
-                      onClick={() => setPreview({ src: cert.image!, alt: altText })}
-                      className="mb-4 block w-full overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--surface-2)]"
-                    >
-                      <img
-                        src={cert.image}
-                        alt={altText}
-                        loading="lazy"
-                        className="h-40 w-full object-cover transition-transform duration-200 hover:scale-105"
-                      />
-                    </button>
-                  ) : (
-                    <div className="mb-4 flex h-28 items-center justify-center rounded-lg border border-dashed border-[var(--border)] bg-[var(--surface-2)]/60 font-mono text-xs text-[var(--muted)]">
-                      {t('cert.noImage')}
-                    </div>
-                  )}
+              <article
+                key={cert.id}
+                className="flex flex-col gap-2 py-4 sm:grid sm:grid-cols-[72px_1fr_auto] sm:items-baseline sm:gap-6"
+              >
+                <span className="font-mono text-xs text-[var(--muted)]">{cert.date}</span>
 
-                  <div className="mb-2 flex items-center justify-between gap-2 font-mono text-xs">
-                    <span className="rounded border border-[var(--accent-soft-border)] bg-[var(--accent-soft)] px-2 py-0.5 text-[11px] uppercase text-[var(--accent-soft-fg)]">
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+                    <h2 className="text-sm font-semibold text-[var(--text)] sm:text-base">{cert.title[lang]}</h2>
+                    <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--muted)]">
                       {t(`cert.filter.${cert.category}` as const)}
                     </span>
-                    <span className="text-[var(--muted)]">{cert.date}</span>
                   </div>
-
-                  <h2 className="mb-1 text-base font-bold text-[var(--text)]">{cert.title[lang]}</h2>
-                  <p className="mb-2 text-xs text-[var(--muted)]">{cert.issuer}</p>
+                  <p className="mt-0.5 text-xs text-[var(--muted)]">{cert.issuer}</p>
                 </div>
 
-                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] pt-3 text-xs">
-                  {cert.result && (
-                    <span className="font-mono font-medium text-[var(--accent)]">{cert.result[lang]}</span>
-                  )}
-                  <div className="flex gap-3">
+                {(cert.result || cert.image || cert.credentialUrl) && (
+                  <div className="flex flex-wrap items-center gap-3 text-xs sm:justify-end sm:text-right">
+                    {cert.result && (
+                      <span className="font-mono font-medium text-[var(--text)]">{cert.result[lang]}</span>
+                    )}
                     {cert.image && (
                       <button
                         type="button"
                         onClick={() => setPreview({ src: cert.image!, alt: altText })}
-                        className="font-medium text-[var(--text)] hover:text-[var(--accent)]"
+                        className="font-mono text-xs text-[var(--muted)] underline-offset-4 hover:text-[var(--text)] hover:underline"
                       >
                         {t('cert.preview')}
                       </button>
@@ -103,13 +87,13 @@ export default function CertificatesGrid({
                         href={cert.credentialUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-medium text-[var(--muted)] hover:text-[var(--accent)]"
+                        className="font-mono text-xs text-[var(--muted)] underline-offset-4 hover:text-[var(--text)] hover:underline"
                       >
                         {t('cert.credential')} ↗
                       </a>
                     )}
                   </div>
-                </div>
+                )}
               </article>
             );
           })}
