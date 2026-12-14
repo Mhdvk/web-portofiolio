@@ -35,7 +35,7 @@ export default function Navbar({ lang }: { lang: Lang }) {
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--bg)]/85 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-4 sm:px-6">
-        <Link href={`/${lang}`} className="font-mono text-sm font-bold tracking-tight text-[var(--text)] hover:text-[var(--muted)]">
+        <Link href={`/${lang}`} className="shrink-0 whitespace-nowrap font-mono text-sm font-bold tracking-tight text-[var(--text)] hover:text-[var(--muted)]">
           {profile.shortName}<span className="text-[var(--muted)]">.dev</span>
         </Link>
 

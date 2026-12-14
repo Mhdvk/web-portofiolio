@@ -48,13 +48,13 @@ export default function ProjectScreenshots({
               key={img.src}
               type="button"
               onClick={() => setActiveIdx(i)}
-              className="shrink-0 snap-start overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface-2)] transition-colors hover:border-[var(--accent)]/60"
+              className="max-w-[85vw] shrink-0 snap-start overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface-2)] transition-colors hover:border-[var(--accent-soft-border)]"
             >
               <img
                 src={img.src}
                 alt={img.alt[lang]}
                 loading="lazy"
-                className="h-80 w-auto object-contain sm:h-96"
+                className="h-72 w-auto object-contain sm:h-96"
               />
             </button>
           ))}

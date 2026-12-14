@@ -11,33 +11,51 @@ interface LightboxProps {
   onClose: () => void;
   onPrev?: () => void;
   onNext?: () => void;
+  open?: boolean;
+  title?: string;
+  meta?: string;
+  externalUrl?: string;
+  externalLabel?: string;
 }
 
-export default function Lightbox({ src, alt, lang, onClose, onPrev, onNext }: LightboxProps) {
+export default function Lightbox({
+  src,
+  alt,
+  lang,
+  onClose,
+  onPrev,
+  onNext,
+  open,
+  title,
+  meta,
+  externalUrl,
+  externalLabel,
+}: LightboxProps) {
   const t = useTranslations(lang);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [zoomed, setZoomed] = useState(false);
+  const isOpen = open ?? Boolean(src);
 
   useEffect(() => {
     const dlg = dialogRef.current;
     if (!dlg) return;
-    if (src) {
+    if (isOpen) {
       setZoomed(false);
       if (!dlg.open) dlg.showModal();
     } else if (dlg.open) {
       dlg.close();
     }
-  }, [src]);
+  }, [isOpen]);
 
   useEffect(() => {
-    if (!src || (!onPrev && !onNext)) return;
+    if (!isOpen || (!onPrev && !onNext)) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'ArrowLeft') onPrev?.();
       if (e.key === 'ArrowRight') onNext?.();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [src, onPrev, onNext]);
+  }, [isOpen, onPrev, onNext]);
 
   return (
     <dialog
@@ -46,24 +64,29 @@ export default function Lightbox({ src, alt, lang, onClose, onPrev, onNext }: Li
       onClick={(e) => {
         if (e.target === dialogRef.current) onClose();
       }}
-      className="m-auto max-h-[90vh] max-w-4xl rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 text-[var(--text)] backdrop:bg-black/80"
+      className="m-auto max-h-[90vh] w-[calc(100%-2rem)] max-w-4xl rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 text-[var(--text)] backdrop:bg-[#09090B]/85 backdrop:backdrop-blur-sm"
       aria-labelledby="lightboxCaption"
     >
-      <div className="mb-3 flex items-center justify-between gap-4">
-        <p id="lightboxCaption" className="text-sm font-medium text-[var(--text)]">{alt}</p>
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setZoomed((z) => !z)}
-            className="rounded-md border border-[var(--border)] px-2.5 py-1 text-xs hover:border-[var(--accent)]"
-          >
-            {t('cert.zoom')}
-          </button>
+      <div className="mb-3 flex items-start justify-between gap-4">
+        <div className="min-w-0">
+          <p id="lightboxCaption" className="text-sm font-semibold text-[var(--text)]">{title ?? alt}</p>
+          {meta && <p className="mt-0.5 font-mono text-xs text-[var(--muted)]">{meta}</p>}
+        </div>
+        <div className="flex shrink-0 items-center gap-2">
+          {src && (
+            <button
+              type="button"
+              onClick={() => setZoomed((z) => !z)}
+              className="rounded-md border border-[var(--border)] px-2.5 py-1 text-xs hover:border-[var(--accent-soft-border)]"
+            >
+              {t('cert.zoom')}
+            </button>
+          )}
           <button
             type="button"
             onClick={onClose}
             aria-label={t('cert.close')}
-            className="rounded-md border border-[var(--border)] px-2.5 py-1 text-xs hover:border-[var(--accent)]"
+            className="rounded-md border border-[var(--border)] px-2.5 py-1 text-xs hover:border-[var(--accent-soft-border)]"
           >
             ✕
           </button>
@@ -98,6 +121,18 @@ export default function Lightbox({ src, alt, lang, onClose, onPrev, onNext }: Li
               →
             </button>
           )}
+        </div>
+      )}
+      {externalUrl && (
+        <div className="mt-3 flex justify-end">
+          <a
+            href={externalUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1.5 font-mono text-xs text-[var(--text)] hover:border-[var(--accent-soft-border)]"
+          >
+            {externalLabel ?? 'Open original / Verify ↗'}
+          </a>
         </div>
       )}
     </dialog>

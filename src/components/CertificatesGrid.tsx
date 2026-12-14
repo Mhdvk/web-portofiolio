@@ -15,7 +15,7 @@ export default function CertificatesGrid({
 }) {
   const t = useTranslations(lang);
   const [filter, setFilter] = useState<'all' | CertificateCategory>('all');
-  const [preview, setPreview] = useState<{ src: string; alt: string } | null>(null);
+  const [preview, setPreview] = useState<CertificateItem | null>(null);
 
   const categories: { key: 'all' | CertificateCategory; label: string }[] = [
     { key: 'all', label: t('cert.filter.all') },
@@ -50,12 +50,9 @@ export default function CertificatesGrid({
       ) : (
         <div className="divide-y divide-[var(--border)] border-t border-b border-[var(--border)]">
           {visible.map((cert) => {
-            const altText = cert.alt?.[lang] ?? cert.title[lang];
-            return (
-              <article
-                key={cert.id}
-                className="flex flex-col gap-2 py-4 sm:grid sm:grid-cols-[72px_1fr_auto] sm:items-baseline sm:gap-6"
-              >
+            const hasProof = Boolean(cert.image || cert.credentialUrl);
+            const rowContent = (
+              <>
                 <span className="font-mono text-xs text-[var(--muted)]">{cert.date}</span>
 
                 <div className="min-w-0">
@@ -68,39 +65,57 @@ export default function CertificatesGrid({
                   <p className="mt-0.5 text-xs text-[var(--muted)]">{cert.issuer}</p>
                 </div>
 
-                {(cert.result || cert.image || cert.credentialUrl) && (
+                {(cert.result || hasProof) && (
                   <div className="flex flex-wrap items-center gap-3 text-xs sm:justify-end sm:text-right">
                     {cert.result && (
                       <span className="font-mono font-medium text-[var(--text)]">{cert.result[lang]}</span>
                     )}
-                    {cert.image && (
-                      <button
-                        type="button"
-                        onClick={() => setPreview({ src: cert.image!, alt: altText })}
-                        className="font-mono text-xs text-[var(--muted)] underline-offset-4 hover:text-[var(--text)] hover:underline"
-                      >
-                        {t('cert.preview')}
-                      </button>
-                    )}
-                    {cert.credentialUrl && (
-                      <a
-                        href={cert.credentialUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="font-mono text-xs text-[var(--muted)] underline-offset-4 hover:text-[var(--text)] hover:underline"
-                      >
-                        {t('cert.credential')} ↗
-                      </a>
+                    {hasProof && (
+                      <span className="font-mono text-xs text-[var(--muted)]">
+                        {lang === 'en' ? 'View ↗' : 'Lihat ↗'}
+                      </span>
                     )}
                   </div>
                 )}
+              </>
+            );
+
+            return hasProof ? (
+              <button
+                key={cert.id}
+                type="button"
+                onClick={() => setPreview(cert)}
+                className="flex w-full cursor-pointer flex-col gap-2 py-4 text-left transition-colors hover:bg-[var(--surface-2)] sm:grid sm:grid-cols-[72px_1fr_auto] sm:items-baseline sm:gap-6 sm:px-2"
+              >
+                {rowContent}
+              </button>
+            ) : (
+              <article
+                key={cert.id}
+                className="flex flex-col gap-2 py-4 sm:grid sm:grid-cols-[72px_1fr_auto] sm:items-baseline sm:gap-6 sm:px-2"
+              >
+                {rowContent}
               </article>
             );
           })}
         </div>
       )}
 
-      <Lightbox src={preview?.src ?? null} alt={preview?.alt ?? ''} lang={lang} onClose={() => setPreview(null)} />
+      <Lightbox
+        open={Boolean(preview)}
+        src={preview?.image ?? null}
+        alt={preview ? (preview.alt?.[lang] ?? preview.title[lang]) : ''}
+        title={preview?.title[lang]}
+        meta={
+          preview
+            ? [preview.issuer, preview.date, preview.result?.[lang]].filter(Boolean).join(' · ')
+            : undefined
+        }
+        externalUrl={preview?.credentialUrl}
+        externalLabel={lang === 'en' ? 'Open original / Verify ↗' : 'Buka tautan / Verifikasi ↗'}
+        lang={lang}
+        onClose={() => setPreview(null)}
+      />
     </>
   );
 }
