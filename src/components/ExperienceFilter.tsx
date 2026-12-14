@@ -55,7 +55,7 @@ export default function ExperienceFilter({
                   {t(`exp.filter.${item.category}` as const)}
                 </span>
                 <span className="font-mono text-xs text-[var(--muted)]">
-                  {item.startDate} — {item.endDate}
+                  {item.startDate} — {item.endDate === 'Present' && lang === 'id' ? 'Sekarang' : item.endDate}
                 </span>
               </div>
 

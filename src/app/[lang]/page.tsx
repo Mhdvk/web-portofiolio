@@ -72,7 +72,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
           <div className="relative h-44 w-44 overflow-hidden rounded-full border-2 border-[var(--accent)]/40 bg-[var(--surface)] p-1 shadow-xl">
             <Image
               src={profileImg}
-              alt={`Photo of ${profile.name}`}
+              alt={lang === 'en' ? `Photo of ${profile.name}` : `Foto ${profile.name}`}
               width={346}
               height={520}
               priority

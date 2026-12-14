@@ -84,7 +84,8 @@ export const salesflow: ProjectItem = {
       'Full document flow: Quotation -> Purchase Order -> Sales Order -> Invoice -> Payment',
       'Customer management, product catalog, and stock tracking',
       'Per-document tax and discount calculations',
-      'Payment tracking with status badges, search, filter, and sorting',
+      'Payment tracking and status badges across documents',
+      'Search, filter, and sorting',
       'JWT authentication + server sessions and Cloudinary file uploads',
     ],
     id: [
