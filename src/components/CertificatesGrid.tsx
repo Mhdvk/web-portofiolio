@@ -29,23 +29,26 @@ export default function CertificatesGrid({
     (c) => c.key === 'all' || items.some((item) => item.category === c.key)
   );
 
-  const visible = filter === 'all' ? items : items.filter((c) => c.category === filter);
+  const showFilters = items.length > 7;
+  const visible = !showFilters || filter === 'all' ? items : items.filter((c) => c.category === filter);
 
   return (
     <>
-      <div className="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filter certificates">
-        {categories.map((cat) => (
-          <button
-            key={cat.key}
-            type="button"
-            onClick={() => setFilter(cat.key)}
-            aria-pressed={filter === cat.key}
-            className="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-medium text-[var(--muted)] transition-colors aria-[pressed=true]:border-[var(--accent-soft-border)] aria-[pressed=true]:bg-[var(--accent-soft)] aria-[pressed=true]:text-[var(--accent-soft-fg)]"
-          >
-            {cat.label}
-          </button>
-        ))}
-      </div>
+      {showFilters && (
+        <div className="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filter certificates">
+          {categories.map((cat) => (
+            <button
+              key={cat.key}
+              type="button"
+              onClick={() => setFilter(cat.key)}
+              aria-pressed={filter === cat.key}
+              className="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-medium text-[var(--muted)] transition-colors aria-[pressed=true]:border-[var(--accent-soft-border)] aria-[pressed=true]:bg-[var(--accent-soft)] aria-[pressed=true]:text-[var(--accent-soft-fg)]"
+            >
+              {cat.label}
+            </button>
+          ))}
+        </div>
+      )}
 
       {visible.length === 0 ? (
         <p className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 text-center text-sm text-[var(--muted)]">

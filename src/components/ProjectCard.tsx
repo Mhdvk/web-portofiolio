@@ -1,20 +1,8 @@
 import Link from 'next/link';
 import type { ProjectItem } from '@/data/projects';
 import type { Lang } from '@/i18n/ui';
-import { useTranslations } from '@/i18n/utils';
 
-export default function ProjectCard({
-  project,
-  lang,
-  activeTag,
-  onTagClick,
-}: {
-  project: ProjectItem;
-  lang: Lang;
-  activeTag?: string;
-  onTagClick?: (tag: string) => void;
-}) {
-  const t = useTranslations(lang);
+export default function ProjectCard({ project, lang }: { project: ProjectItem; lang: Lang }) {
   const previewSrc = project.preview ?? project.images[0]?.src;
   const caseStudyHref = `/${lang}/projects/${project.slug}`;
 
@@ -48,13 +36,8 @@ export default function ProjectCard({
 
       <div className="flex flex-1 flex-col justify-between p-5">
         <div>
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-[var(--muted)]">
-            <span>{project.categories.map((c) => c.toUpperCase()).join(' · ')} · {project.year}</span>
-            {project.featured && (
-              <span className="rounded-full border border-[var(--accent-soft-border)] bg-[var(--accent-soft)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--accent-soft-fg)]">
-                {t('proj.featured')}
-              </span>
-            )}
+          <div className="mb-2 font-mono text-xs text-[var(--muted)]">
+            {project.categories.map((c) => c.toUpperCase()).join(' · ')} · {project.year}
           </div>
 
           <h3 className="mb-2 text-lg font-bold text-[var(--text)]">
@@ -70,35 +53,15 @@ export default function ProjectCard({
 
         <div>
           <div className="mb-4 flex flex-wrap gap-1.5">
-            {project.techStack.slice(0, 5).map((tech) => {
-              const isSelected = activeTag?.toLowerCase() === tech.toLowerCase();
-              if (onTagClick) {
-                return (
-                  <button
-                    key={tech}
-                    type="button"
-                    onClick={() => onTagClick(tech)}
-                    aria-pressed={isSelected}
-                    className={`relative z-10 rounded border px-2 py-0.5 font-mono text-[11px] transition-colors ${
-                      isSelected
-                        ? 'border-[var(--accent-soft-border)] bg-[var(--accent-soft)] text-[var(--accent-soft-fg)]'
-                        : 'border-[var(--border)] bg-[var(--surface-2)] text-[var(--muted)] hover:border-[var(--accent-soft-border)] hover:text-[var(--text)]'
-                    }`}
-                  >
-                    {tech}
-                  </button>
-                );
-              }
-              return (
-                <span key={tech} className="rounded border border-[var(--border)] bg-[var(--surface-2)] px-2 py-0.5 font-mono text-[11px] text-[var(--muted)]">
-                  {tech}
-                </span>
-              );
-            })}
+            {project.techStack.slice(0, 5).map((tech) => (
+              <span key={tech} className="rounded border border-[var(--border)] bg-[var(--surface-2)] px-2 py-0.5 font-mono text-[11px] text-[var(--muted)]">
+                {tech}
+              </span>
+            ))}
           </div>
 
           <div className="flex flex-wrap items-center gap-3 border-t border-[var(--border)] pt-3 text-xs font-medium">
-            <span className="pointer-events-none inline-flex items-center gap-1 text-[var(--muted)] transition-colors group-hover:text-[var(--text)] dark:group-hover:text-[#FAFAFA]">
+            <span className="pointer-events-none inline-flex items-center gap-1 text-[var(--muted)] transition-colors group-hover:text-[#FAFAFA]">
               <span>{lang === 'en' ? 'Case study' : 'Detail proyek'}</span>
               <span aria-hidden="true" className="inline-block transition-transform duration-200 group-hover:translate-x-0.5">
                 →

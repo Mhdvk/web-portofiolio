@@ -47,7 +47,7 @@ export default async function ProjectDetailPage({
 
   return (
     <>
-      <Link href={`/${lang}/projects`} className="mb-4 inline-block font-mono text-xs text-[var(--muted)] hover:text-[var(--text)]">
+      <Link href={`/${lang}#projects`} className="mb-4 inline-block font-mono text-xs text-[var(--muted)] hover:text-[var(--text)]">
         ← {t('proj.back')}
       </Link>
 
